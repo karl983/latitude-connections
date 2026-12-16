@@ -1,11 +1,11 @@
 # Latitude Connections website
 
-A distinct, responsive black / white / blush-pink independent aviation brokerage site for **latitudeconnections.co.uk**. No competitor artwork, code or copy has been reused. The homepage, private-charter and commercial-charter photographs were supplied by Latitude. Images do not represent confirmed inventory.
+A distinct, responsive black / blush-pink independent aviation brokerage site for **latitudeconnections.co.uk**. No competitor artwork, code or copy has been reused. The homepage, private-charter and commercial-charter photographs were supplied by Latitude. Images do not represent confirmed inventory.
 
 ## Preview
 Run `python -m http.server 8080` in the repository root and open http://localhost:8080. Static HTML/CSS/JavaScript; no dependencies, accounts or paid API keys required.
 
-Pages: homepage, private charter, commercial charter, aircraft range explorer, enquiry preparation, about and website information. The explorer has a curated airport catalogue, great-circle distances, changeable passenger count, optional date, class comparison, range rings and route suitability indicators. Its map is intentionally schematic; it is not an operational navigation tool.
+Pages: homepage, private charter, commercial charter, aircraft range explorer, enquiry preparation, about and website information. The explorer has a curated airport catalogue, great-circle distances, changeable passenger count, optional date, class comparison, range rings and route suitability indicators. The interactive azimuthal equidistant range map starts in Inverness, with six selectable aircraft classes, pan/zoom, airport markers, real Natural Earth 1:110m public-domain land outlines (https://www.naturalearthdata.com/about/terms-of-use/), a curated airport catalogue and no third-party map API. It is an indicative consumer tool, not an operational navigation tool.
 
 - Green: within an illustrative 80% nominal range screen and seat assumption.
 - Amber: between 80% and nominal range, within seat assumption; operator review required.
@@ -19,14 +19,14 @@ Class ranges use representative examples, with illustrative seat assumptions. Ma
 Actual cabin configurations, range, reserves and flight performance require operator confirmation. The 80% cutoff is a rough heuristic, not a fuel reserve calculation.
 
 ## Cloudflare Pages
-Create a Pages application connected to this GitHub repository. Framework preset: None; build command: leave blank; output directory: `.`; production branch: `main`. Configure latitudeconnections.co.uk in Custom domains **only after review and launch readiness**. Use the Pages preview address first.
+Create a Pages application connected to this GitHub repository. Framework preset: None; build command: leave blank; output directory: `.`; production branch: `main`. Cloudflare Pages is connected to the project. Keep the site in preview/noindex mode until launch readiness.
 Regenerate static HTML pages with `python build_pages.py` if editing shared header/footer or page templates. CSS and JS are under assets.
 
 ## Before public launch
 - Supply company number and registered office following incorporation; review brokerage wording, regulatory and insurance position.
-- Establish professional email addresses and a secure enquiry-handling system. The current preview never sends customer data; enquiry preparation/download only. Do not advertise a working online submission before one is configured and tested.
+- Establish professional email addresses and a secure enquiry-handling system. The current preview never sends customer data; enquiry preparation/copy/download only. The enquiry forms cover private and commercial itineraries, contact details and aircraft/operational requirements; they do not transmit personal data. Do not advertise a working online submission before one is configured and tested.
 - Add reviewed privacy notice and customer contact information before collecting personal data.
-- Replace or expand airport catalogue with approved datasets; improve schematic basemap if desired.
+- Replace or expand airport catalogue with approved datasets; the present map is for indicative screening only.
 - Confirm real operator inventory source before advertising live availability.
 - Confirm brand/logo artwork and hero styling; only an original interim typography mark is used.
 
