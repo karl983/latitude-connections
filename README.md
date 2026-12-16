@@ -1,6 +1,6 @@
 # Latitude Connections website
 
-A distinct, responsive black / white / blush-pink independent aviation brokerage site for **latitudeconnections.co.uk**. No competitor artwork, code or copy has been reused. The two photographs are original AI-generated illustrative artwork (not aircraft inventory).
+A distinct, responsive black / white / blush-pink independent aviation brokerage site for **latitudeconnections.co.uk**. No competitor artwork, code or copy has been reused. The homepage and private-charter photographs were supplied by Latitude; the commercial aircraft image is AI-generated illustrative artwork. Images do not represent confirmed inventory.
 
 ## Preview
 Run `python -m http.server 8080` in the repository root and open http://localhost:8080. Static HTML/CSS/JavaScript; no dependencies, accounts or paid API keys required.
