@@ -5,7 +5,7 @@ A distinct, responsive black / blush-pink independent aviation brokerage site fo
 ## Preview
 Run `python -m http.server 8080` in the repository root and open http://localhost:8080. Static HTML/CSS/JavaScript; no dependencies, accounts or paid API keys required.
 
-Pages: homepage, private charter, commercial charter, aircraft range explorer, enquiry preparation, about and website information. The explorer has a curated airport catalogue, great-circle distances, changeable passenger count, optional date, class comparison, range rings and route suitability indicators. The interactive azimuthal equidistant range map starts in Inverness, with six selectable aircraft classes, pan/zoom, airport markers, real Natural Earth 1:110m public-domain land outlines (https://www.naturalearthdata.com/about/terms-of-use/), a curated airport catalogue and no third-party map API. It is an indicative consumer tool, not an operational navigation tool.
+Pages: homepage, private charter, commercial charter, aircraft range explorer, enquiry submission, about and website information. The explorer has a curated airport catalogue, great-circle distances, changeable passenger count, optional date, class comparison, range rings and route suitability indicators. The interactive azimuthal equidistant range map starts in Inverness, with six selectable aircraft classes, pan/zoom, airport markers, real Natural Earth 1:110m public-domain land outlines (https://www.naturalearthdata.com/about/terms-of-use/), a curated airport catalogue and no third-party map API. It is an indicative consumer tool, not an operational navigation tool.
 
 - Green: within an illustrative 80% nominal range screen and seat assumption.
 - Amber: between 80% and nominal range, within seat assumption; operator review required.
@@ -24,7 +24,7 @@ Regenerate static HTML pages with `python build_pages.py` if editing shared head
 
 ## Before public launch
 - Supply company number and registered office following incorporation; review brokerage wording, regulatory and insurance position.
-- Establish professional email addresses and a secure enquiry-handling system. The current preview never sends customer data; enquiry preparation/copy/download only. The enquiry forms cover private and commercial itineraries, contact details and aircraft/operational requirements; they do not transmit personal data. Do not advertise a working online submission before one is configured and tested.
+- Enquiry delivery is implemented through Cloudflare Worker `latitude-enquiries`, exact same-origin route `/api/enquiry` on latitudeconnections.co.uk, the native Email Service binding `EMAIL`, five-per-minute `LIMITER`, and encrypted `TURNSTILE_SECRET`. Sender subdomain `notify.latitudeconnections.co.uk` is separate from future root-domain mailbox configuration. Verified destination is the Latitude Gmail inbox. Turnstile verifies request hostname and `charter_enquiry` action. Pages.dev/local previews have a link to the live form rather than an active submit button. Test only until a reviewed privacy notice and company details are in place. Do not store secrets in this repository.
 - Add reviewed privacy notice and customer contact information before collecting personal data.
 - Replace or expand airport catalogue with approved datasets; the present map is for indicative screening only.
 - Confirm real operator inventory source before advertising live availability.

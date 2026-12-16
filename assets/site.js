@@ -38,34 +38,46 @@ if(enquiry){
    if(!commercial&&g('journey').value==='Repeat programme')g('journey').value='One way';
    updateJourney();
  }
- function invalidateSummary(){g('enquiry-result').hidden=true;g('summary').value='';g('enquiry-feedback').textContent='';}
+ const submit=enquiry.querySelector('button[type="submit"]'), result=g('enquiry-result'), feedback=g('enquiry-feedback');
+ let token='', widget=null, sending=false, sent=false;
+ const liveHost=location.hostname==='latitudeconnections.co.uk';
+ const showStatus=(message,focus=false)=>{result.hidden=false;feedback.textContent=message;if(focus){feedback.focus({preventScroll:true});result.scrollIntoView({block:'nearest'});}};
+ const syncButton=()=>{submit.disabled=!liveHost||!token||sending||sent;submit.textContent=sending?'Sending enquiry…':sent?'Enquiry sent':'Send enquiry';};
+ function invalidateSummary(){if(sending)return;if(sent){sent=false;syncButton();}result.hidden=true;feedback.textContent='';}
  types.forEach(t=>t.addEventListener('change',()=>{updateType();invalidateSummary();}));
  g('journey').addEventListener('change',updateJourney);g('travel-date').addEventListener('change',updateJourney);
  enquiry.addEventListener('input',e=>{if(!e.target.closest('#enquiry-result'))invalidateSummary();});
  const updateContact=()=>{g('contact-phone').required=g('contact-preference').value==='Phone';};
  g('contact-preference').addEventListener('change',updateContact);updateContact();updateType();
- enquiry.addEventListener('submit',e=>{
+ enquiry.addEventListener('submit',async e=>{
    e.preventDefault();
+   if(sending||sent||!liveHost)return;
    g('to').setCustomValidity('');
    if(trim(g('from').value).toLowerCase()===trim(g('to').value).toLowerCase()&&g('journey').value!=='Multi-city')g('to').setCustomValidity('Choose a different destination.');
    if(!enquiry.reportValidity())return;
-   const f=new FormData(enquiry),v=(n,fallback='Not specified')=>trim(f.get(n))||fallback,
-     commercial=charterType()==='commercial',journey=v('journey'),lines=[
-       'LATITUDE CONNECTIONS — '+(commercial?'COMMERCIAL':'PRIVATE')+' CHARTER ENQUIRY','',
-       'ITINERARY','Departure: '+v('from'),'Destination: '+v('to'),'Journey: '+journey,
-       'Passengers: '+v('passengers'),'Departure date: '+v('date','Flexible / to be agreed'),'Preferred local departure time: '+v('departureTime'),'Timing flexibility: '+v('flexibility')
-     ];
-   if(journey==='Return')lines.push('Return date: '+v('returnDate','Flexible / to be agreed'),'Preferred local return time: '+v('returnTime'));
-   if(journey==='Multi-city')lines.push('Additional sectors: '+v('legs'));
-   lines.push('',commercial?'COMMERCIAL REQUIREMENTS':'PRIVATE REQUIREMENTS');
-   if(commercial)lines.push('Organisation type: '+v('organisationType'),'Charter scope: '+v('charterScope'),'Aircraft / seat preference: '+v('commercialAircraft'),'Flights / rotations: '+v('rotations'),'Programme: '+v('programme'),'Baggage / cargo / services: '+v('commercialLoad'));
-   else lines.push('Aircraft class: '+v('privateAircraft'),'Purpose: '+v('privatePurpose'),'Baggage / equipment: '+v('luggage'));
-   lines.push('Indicative budget: '+v('budget'),'Additional requirements: '+v('notes'),'','CONTACT','Full name: '+v('contactName'),'Email: '+v('email'),'Telephone: '+v('phone'),'Company: '+v('company'),'Preferred contact: '+v('contactPreference'),'','Prepared locally in the website preview. This enquiry has NOT been sent.');
-   g('summary').value=lines.join('\n');g('enquiry-result').hidden=false;g('enquiry-feedback').textContent='Your itinerary is ready to copy or download. It has not been submitted.';g('enquiry-result').scrollIntoView({block:'nearest'});
+   if(!token){showStatus('Please complete the security verification first.',true);return;}
+   const payload=Object.fromEntries(new FormData(enquiry));payload.token=token;delete payload['cf-turnstile-response'];
+   sending=true;syncButton();showStatus('Sending your enquiry securely…');
+   try{
+     const response=await fetch('/api/enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),credentials:'same-origin',cache:'no-store'});
+     const reply=await response.json();
+     if(!response.ok||reply.ok!==true||!/^LC-[A-F0-9]{8}$/.test(reply.reference||''))throw new Error(reply.error||'We could not confirm delivery. Please check and try again.');
+     sent=true;showStatus('Thank you. Your enquiry has been sent to Latitude. Reference: '+reply.reference+'. This is not a confirmed booking.',true);
+   }catch(error){showStatus(error instanceof SyntaxError?'We could not confirm delivery. Please try again.':(error.message||'Could not send your enquiry. Please try again.'),true);}
+   finally{sending=false;token='';if(widget!==null&&window.turnstile)window.turnstile.reset(widget);syncButton();}
  });
  g('to').addEventListener('input',()=>g('to').setCustomValidity(''));g('from').addEventListener('input',()=>g('to').setCustomValidity(''));
  g('journey').addEventListener('change',()=>g('to').setCustomValidity(''));
- g('copy-enquiry').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(g('summary').value);g('enquiry-feedback').textContent='Itinerary copied. Nothing was sent.';}catch{g('summary').select();g('enquiry-feedback').textContent='Select and copy the itinerary manually.';}});
- g('download-enquiry').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([g('summary').value],{type:'text/plain'}));const a=document.createElement('a');a.href=url;a.download='latitude-charter-enquiry.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
- enquiry.querySelector('button[type="submit"]').disabled=false;
+ if(!liveHost){
+   const link=document.createElement('a');link.href='https://latitudeconnections.co.uk/enquire'+location.search;link.textContent='Open the live Latitude enquiry form';link.className='button pink';g('enquiry-security').append(link);
+   showStatus('This is a preview address. Use the main Latitude website to submit.');
+ }else{
+   const script=document.createElement('script');script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';script.async=true;script.defer=true;
+   script.onload=()=>{
+     try{widget=window.turnstile.render('#enquiry-security',{sitekey:'0x4AAAAAAGzR9xuDrSKfa1KP',theme:'dark',size:'flexible',action:'charter_enquiry',callback:value=>{token=value;syncButton();},'expired-callback':()=>{token='';syncButton();},'error-callback':()=>{token='';syncButton();showStatus('Security verification failed. Refresh the page and try again.');}});}catch{showStatus('Security verification unavailable. Refresh the page and try again.');}
+   };
+   script.onerror=()=>showStatus('Security verification could not load. Refresh the page and try again.');
+   document.head.append(script);
+ }
+ syncButton();
 }
