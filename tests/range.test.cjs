@@ -1,0 +1,22 @@
+const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
+const airportSource=fs.readFileSync('assets/airports.js','utf8'), explorer=fs.readFileSync('assets/explorer.js','utf8');
+const core=explorer.slice(0,explorer.indexOf('let route='));
+const context=vm.createContext({assert,console,Math});
+vm.runInContext(airportSource+'\n'+core,context);
+const a=vm.runInContext('({AIRPORTS,CLASSES,findAirport,airportLabel,distance,status})',context);
+const {AIRPORTS,CLASSES,findAirport,airportLabel,distance,status}=a;
+assert.equal(AIRPORTS.length,new Set(AIRPORTS.map(a=>a[0])).size);
+assert.equal(AIRPORTS.length,new Set(AIRPORTS.map(a=>a[1])).size);
+for(const a of AIRPORTS){assert.ok(Math.abs(a[3])<=90&&Math.abs(a[4])<=180);assert.equal(findAirport(a[0]),a);assert.equal(findAirport(a[1]),a);assert.equal(findAirport(airportLabel(a)),a);}
+const inv=findAirport('INV'),bcn=findAirport('BCN'),teb=findAirport('TEB');
+assert.equal(distance(inv,inv),0);
+assert.ok(distance(inv,bcn)>950&&distance(inv,bcn)<1150);
+assert.ok(distance(inv,teb)>2600&&distance(inv,teb)<3200);
+assert.ok(Math.abs(distance(inv,bcn)-distance(bcn,inv))<1e-9);
+assert.equal(status(CLASSES[1],1000,4)[0],'green');
+assert.equal(status(CLASSES[1],1800,4)[0],'amber');
+assert.equal(status(CLASSES[1],2500,4)[0],'red');
+assert.equal(status(CLASSES[1],1000,7)[0],'red');
+assert.ok(CLASSES.every(c=>c.pax>0&&c.range>0));
+console.log('PASS: airport lookup, '+AIRPORTS.length+' unique airports, great-circle distances, traffic-light screening.');
+console.log('INV–BCN: '+Math.round(distance(inv,bcn))+' NM; INV–TEB: '+Math.round(distance(inv,teb))+' NM.');
