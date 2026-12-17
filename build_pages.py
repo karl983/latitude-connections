@@ -36,10 +36,13 @@ pages={
 "index.html":("Aircraft charter, reimagined","Independent private and commercial aircraft charter brokerage.",'''
 <section class="hero home-hero">
   <div class="hero-content wrap">
-    <span class="eyebrow">PRIVATE & COMMERCIAL AVIATION</span>
-    <h1>Journey beyond<br>the <em>ordinary.</em></h1>
-    <p>Independent aircraft charter, tailored to the way you travel.</p>
-    <div class="actions"><a class="button pink" href="private.html">Private charter</a><a class="button ghost" href="commercial.html">Commercial charter</a></div>
+    <h1>Highland Roots.<br><em>Global Connections.</em></h1>
+    <p>Connecting the world to the Scottish Highlands through private and commercial aviation.</p>
+    <div class="home-charter-actions">
+      <a class="button charter-choice private-choice" href="private.html">Private Charter</a>
+      <a class="button charter-choice commercial-choice" href="commercial.html">Commercial Charter</a>
+      <a class="button pink home-enquire" href="#charter-enquiry">Enquire Now</a>
+    </div>
   </div><div class="hero-caption">LATITUDE CONNECTIONS <i></i> Aviation brokerage</div>
 </section>
 <section class="intro wrap"><div><span class="eyebrow ink">ONE BRAND. TWO DIVISIONS.</span><h2>The right aircraft.<br><em>Every journey.</em></h2></div><p>From a private getaway to a full aircraft charter for your organisation, Latitude brings a considered approach to aircraft sourcing. We work to identify the right solution for your itinerary, your passengers and your priorities.</p></section>
