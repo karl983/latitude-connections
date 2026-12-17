@@ -155,28 +155,3 @@ body{background:var(--black);color:var(--ink);overflow-x:hidden}
 .header nav a[href="private.html"]:hover,.header nav a[href="commercial.html"]:hover{border-color:var(--pink);color:var(--pink)}
 @media(max-width:1100px) and (min-width:901px){.header nav a[href="private.html"],.header nav a[href="commercial.html"]{min-width:105px;padding:10px 8px}}
 @media(max-width:900px){.header nav a[href="private.html"],.header nav a[href="commercial.html"]{min-height:85px;margin:4px 0}}
-
-/* Homepage: Highland Roots hero and three clear charter actions. */
-.home-hero{min-height:clamp(570px,49vw,730px);align-items:center}
-.home-hero .hero-content{padding-top:65px;padding-bottom:85px}
-.home-hero h1{font-size:clamp(3rem,6.4vw,6.5rem);max-width:850px;margin-bottom:22px;text-shadow:0 2px 24px #100f1290}
-.home-hero p{max-width:560px;margin-bottom:26px;text-shadow:0 1px 8px #100f12}
-.home-charter-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(100%,510px)}
-.home-charter-actions .charter-choice{min-height:112px;align-items:flex-end;padding:14px 9px;border:1px solid #edbed28c;color:#fff;background-size:cover;background-repeat:no-repeat;background-position:center;font-size:15px;text-shadow:0 2px 8px #000;background-color:#1c171e}
-.home-charter-actions .private-choice{background-image:linear-gradient(0deg,#100f12ec,#100f1230 65%),url('private-sunset.webp');background-position:center 59%}
-.home-charter-actions .commercial-choice{background-image:linear-gradient(0deg,#100f12ec,#100f1230 65%),url('commercial-airbaltic.webp');background-position:center 38%}
-.home-charter-actions .charter-choice:hover{border-color:var(--pink);color:var(--pink)}
-.home-charter-actions .home-enquire{grid-column:1/-1;min-height:50px}
-#charter-enquiry{scroll-margin-top:110px}
-@media(max-width:700px){
- .home-hero{min-height:0;align-items:flex-start}
- .home-hero::before{width:100%;height:100%;aspect-ratio:auto;background-image:linear-gradient(180deg,#100f1266 0%,#100f1280 25%,#100f12d9 55%,#100f12 85%),url('homepage-jet.webp');background-size:100% 100%,100% auto;background-position:center top,center top;background-repeat:no-repeat}
- .home-hero .hero-content{padding-top:52px;padding-bottom:65px}
- .home-hero h1{font-size:clamp(2.6rem,8.8vw,4.1rem);margin-bottom:16px}
- .home-hero p{font-size:1rem;max-width:440px;margin-bottom:24px}
- .home-charter-actions{gap:9px;width:100%;max-width:510px}
- .home-charter-actions .charter-choice{font-size:clamp(11px,3.5vw,14px);min-height:104px;padding:12px 5px}
- .home-charter-actions .home-enquire{min-height:49px}
- .home-hero .hero-caption{bottom:18px}
- #charter-enquiry{scroll-margin-top:80px}
-}
