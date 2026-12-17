@@ -1,4 +1,39 @@
 from pathlib import Path
+HOME_LAYOUT = r'''/* Homepage layout: enquiry first, photographic charter choices below. */
+.home-hero{min-height:clamp(430px,43vw,610px)}
+.home-hero .hero-content{padding-top:62px;padding-bottom:88px}
+#charter-enquiry.quick-enquiry{padding-top:clamp(18px,3vw,42px);padding-bottom:clamp(30px,4vw,60px)}
+#charter-enquiry .quick-form.panel{border-radius:30px;border:0;overflow:visible}
+#charter-enquiry .quick-form .charter-options span,
+#charter-enquiry .trip-options,
+#charter-enquiry .trip-options button,
+#charter-enquiry .passenger-stepper,
+#charter-enquiry .passenger-stepper button,
+#charter-enquiry .route-fields .field,
+#charter-enquiry .quick-form .field input,
+#charter-enquiry .quick-form .field select,
+#charter-enquiry .quick-form .field textarea,
+#charter-enquiry .quick-form .journey-review,
+#charter-enquiry .quick-form .extra-requirements{border-radius:15px}
+#charter-enquiry .quick-form .quick-next,
+#charter-enquiry .quick-form .actions .button{border-radius:24px;min-height:54px}
+.home-charter-showcase{padding-top:12px;padding-bottom:20px}
+.home-charter-showcase .home-charter-actions{width:100%;max-width:none;gap:clamp(12px,2.5vw,32px)}
+.home-charter-showcase .home-charter-actions .charter-choice{min-height:clamp(180px,24vw,300px);border:0;border-radius:24px;align-items:flex-end;justify-content:center;padding:24px 14px;font:500 clamp(1.25rem,2.5vw,2rem)/1.1 var(--serif);background-size:cover;mask-image:radial-gradient(ellipse 88% 88% at center,#000 56%,#000e 78%,transparent 100%);transition:color .15s}
+.home-charter-showcase .home-charter-actions .charter-choice:hover{mask-image:radial-gradient(ellipse 88% 88% at center,#000 58%,#000e 80%,transparent 100%);transform:none}
+.home-charter-showcase .home-charter-actions .private-choice{background-position:center 58%}
+.home-charter-showcase .home-charter-actions .commercial-choice{background-position:center 40%}
+.home-charter-showcase .charter-choice:focus-visible{outline:2px solid var(--pink);outline-offset:4px}
+@media(max-width:850px){#charter-enquiry.quick-enquiry{padding-top:14px;padding-bottom:22px}#charter-enquiry .quick-form.panel{border-radius:24px}}
+@media(max-width:700px){
+ .home-hero{min-height:clamp(310px,80vw,420px)}
+ .home-hero .hero-content{padding-top:45px;padding-bottom:72px}
+ .home-hero::before{background-image:linear-gradient(180deg,#100f124d 0%,#100f1266 42%,#100f12bf 72%,#100f12 100%),url('assets/homepage-jet.webp');background-size:100% 100%,100% auto;background-position:center top,center top}
+ .home-charter-showcase{padding-top:4px;padding-bottom:4px}
+ .home-charter-showcase .home-charter-actions{gap:10px}
+ .home-charter-showcase .home-charter-actions .charter-choice{min-height:clamp(125px,37vw,190px);border-radius:18px;font-size:clamp(14px,4vw,20px);padding:15px 6px}
+}
+'''
 FINISHING = r'''/* Final Latitude accents — keep the monochrome foundation. */
 .quick-form .trip-options button[aria-pressed="true"],
 .quick-form .passenger-stepper button:not(:disabled){
@@ -71,15 +106,16 @@ pages={
   <div class="hero-content wrap">
     <h1>Highland Roots.<br><em>Global Connections.</em></h1>
     <p>Connecting the world to the Scottish Highlands through private and commercial aviation.</p>
-    <div class="home-charter-actions">
-      <a class="button charter-choice private-choice" href="private.html">Private Charter</a>
-      <a class="button charter-choice commercial-choice" href="commercial.html">Commercial Charter</a>
-      <a class="button pink home-enquire" href="#charter-enquiry">Enquire Now</a>
-    </div>
   </div><div class="hero-caption">LATITUDE CONNECTIONS <i></i> Aviation brokerage</div>
 </section>
-<section class="intro wrap home-about"><div><h2>Connecting the Highlands<br><em>to the World.</em></h2></div><p>Based in Inverness, the capital of the Scottish Highlands, Latitude Connections is an independent aircraft charter brokerage specialising in private jet and commercial aviation to and from the Highlands, with worldwide charter solutions for individuals, businesses and travel partners.</p></section>
 ''' + ENQUIRY + '''
+<section class="wrap home-charter-showcase" aria-label="Explore our charter services">
+<div class="home-charter-actions">
+      <a class="button charter-choice private-choice" href="private.html">Private Charter</a>
+      <a class="button charter-choice commercial-choice" href="commercial.html">Commercial Charter</a>
+    </div>
+</section>
+<section class="intro wrap home-about"><div><h2>Connecting the Highlands<br><em>to the World.</em></h2></div><p>Based in Inverness, the capital of the Scottish Highlands, Latitude Connections is an independent aircraft charter brokerage specialising in private jet and commercial aviation to and from the Highlands, with worldwide charter solutions for individuals, businesses and travel partners.</p></section>
 '''),
 "private.html":("Private Charter","Bespoke aircraft charter for private and corporate travel.",'''
 <section class="hero inner-hero photo-private"><div class="hero-content wrap"><span class="eyebrow">LATITUDE PRIVATE</span><h1>Travel, on<br><em>your terms.</em></h1><p>Private aircraft charter for business, leisure and the journeys in between.</p><div class="actions"><a class="button pink" href="enquire.html?type=private">Request a charter</a><a class="button ghost" href="explorer.html">Range explorer</a></div></div></section>
@@ -126,7 +162,7 @@ for file,(title,desc,body) in pages.items():
   nav=[("index.html","Home"),("private.html","Private charter"),("commercial.html","Commercial charter"),("explorer.html","Range explorer"),("about.html","About")]
   links=''.join(f'<a href="{link}"'+(' aria-current="page"' if file==link else '')+f'>{name}</a>' for link,name in nav)
   out=f'''<!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="{desc}"><meta name="theme-color" content="#111013"><title>{title} | Latitude Connections</title><link rel="stylesheet" href="assets/style.css">{'<link rel="stylesheet" href="assets/home-hero-v2.css">' if file=='index.html' else ''}{'<link rel="stylesheet" href="assets/explorer-premium.css">' if file=='explorer.html' else ''}<link rel="stylesheet" href="assets/latitude-refinement.css">{"<link rel=\"stylesheet\" href=\"assets/enquiry-monochrome.css\"><script defer src=\"assets/airports.js\"></script><script defer src=\"assets/site-enquiry-v3.js\"></script>" if file in ('index.html','enquire.html') else '<script defer src="assets/site-email.js"></script>'}{'<script defer src="assets/airports.js"></script><script defer src="assets/geography.js"></script><script defer src="assets/explorer-v2.js"></script>' if file=='explorer.html' else ''}<style>{FINISHING}</style></head>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="{desc}"><meta name="theme-color" content="#111013"><title>{title} | Latitude Connections</title><link rel="stylesheet" href="assets/style.css">{'<link rel="stylesheet" href="assets/home-hero-v2.css">' if file=='index.html' else ''}{'<link rel="stylesheet" href="assets/explorer-premium.css">' if file=='explorer.html' else ''}<link rel="stylesheet" href="assets/latitude-refinement.css">{"<link rel=\"stylesheet\" href=\"assets/enquiry-monochrome.css\"><script defer src=\"assets/airports.js\"></script><script defer src=\"assets/site-enquiry-v3.js\"></script>" if file in ('index.html','enquire.html') else '<script defer src="assets/site-email.js"></script>'}{'<script defer src="assets/airports.js"></script><script defer src="assets/geography.js"></script><script defer src="assets/explorer-v2.js"></script>' if file=='explorer.html' else ''}<style>{FINISHING}{HOME_LAYOUT if file=='index.html' else ''}</style></head>
 <body><a class="skip-link" href="#main">Skip to content</a><header class="header"><div class="header-inner"><a class="brand" href="index.html" aria-label="Latitude Connections home"><span class="brand-mark" aria-hidden="true"><span class="brand-letter">L</span><span class="brand-dot">.</span></span><span class="brand-type">LATITUDE<span>CONNECTIONS</span></span></a><button class="mobile-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu <span>☰</span></button><nav id="nav" aria-label="Main navigation">{links}<a class="mobile-enquiry" href="enquire.html">Charter enquiry</a></nav><a class="header-cta" href="enquire.html">Charter enquiry</a></div></header><main id="main">{body}</main>
 <footer class="footer"><div class="wrap footer-inner"><div><a class="brand" href="index.html" aria-label="Latitude Connections home"><span class="brand-mark" aria-hidden="true"><span class="brand-letter">L</span><span class="brand-dot">.</span></span><span class="brand-type">LATITUDE<span>CONNECTIONS</span></span></a><p>Independent aircraft charter brokerage.</p><p><a href="mailto:enquiries@latitudeconnections.co.uk">enquiries@latitudeconnections.co.uk</a></p></div><div class="footer-links"><a href="private.html">Private charter</a><a href="commercial.html">Commercial charter</a><a href="explorer.html">Range explorer</a><a href="about.html">About Latitude</a><a href="legal.html">Website information</a></div></div><div class="wrap footer-bottom"><span>© Latitude Connections · latitudeconnections.co.uk</span><span>Aircraft operated by independent licensed operators.</span></div></footer></body></html>'''
   Path(file).write_text(out)
