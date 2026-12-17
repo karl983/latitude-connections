@@ -1,5 +1,5 @@
 const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
-const airportSource=fs.readFileSync('assets/airports.js','utf8'), explorer=fs.readFileSync('assets/explorer.js','utf8');
+const airportSource=fs.readFileSync('assets/airports.js','utf8'), explorer=fs.readFileSync('assets/explorer-v2.js','utf8');
 const core=explorer.slice(0,explorer.indexOf('let route='));
 const context=vm.createContext({assert,console,Math});
 vm.runInContext(airportSource+'\n'+core,context);
