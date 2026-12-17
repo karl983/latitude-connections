@@ -147,3 +147,11 @@ body{background:var(--black);color:var(--ink);overflow-x:hidden}
  .header nav.open{display:flex}
  .header nav a{padding:13px 0;border-top:1px solid #fff1}
 }
+
+/* Photographic charter navigation tabs */
+.header nav a[href="private.html"],.header nav a[href="commercial.html"]{display:flex;align-items:center;justify-content:center;min-height:64px;min-width:125px;padding:12px 15px;background-size:cover;background-position:center;color:#fff;text-shadow:0 1px 5px #000;border:1px solid #edbed255}
+.header nav a[href="private.html"]{background-image:linear-gradient(#100f1244,#100f12aa),url('private-sunset.webp')}
+.header nav a[href="commercial.html"]{background-image:linear-gradient(#100f1244,#100f12aa),url('commercial-airbaltic.webp')}
+.header nav a[href="private.html"]:hover,.header nav a[href="commercial.html"]:hover{border-color:var(--pink);color:var(--pink)}
+@media(max-width:1100px) and (min-width:901px){.header nav a[href="private.html"],.header nav a[href="commercial.html"]{min-width:105px;padding:10px 8px}}
+@media(max-width:900px){.header nav a[href="private.html"],.header nav a[href="commercial.html"]{min-height:85px;margin:4px 0}}
