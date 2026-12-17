@@ -1,4 +1,34 @@
 from pathlib import Path
+FINISHING = r'''/* Final Latitude accents — keep the monochrome foundation. */
+.quick-form .trip-options button[aria-pressed="true"],
+.quick-form .passenger-stepper button:not(:disabled){
+  background:linear-gradient(135deg,#f3d9e4,#deb4c8);
+  color:#151015;
+}
+.quick-form .passenger-stepper input{color:#f3d9e4}
+.quick-form .trip-options button:not([aria-pressed="true"]):hover{color:#f3d9e4}
+.quick-form .passenger-stepper button:not(:disabled):hover{background:#f5dce7}
+.quick-form .quick-next,.quick-form .actions .button{
+  background:radial-gradient(ellipse 50% 50% at center,#a97992 0%,#94657e 44%,#4c3344 70%,#100f12 100%);
+  border:0;box-shadow:none;border-radius:0;color:#fff;text-shadow:0 1px 4px #100f12;
+}
+.quick-form .quick-next:hover,.quick-form .actions .button:hover{
+  background:radial-gradient(ellipse 50% 50% at center,#bf91aa 0%,#a87b96 44%,#51394a 70%,#100f12 100%);
+  color:#fff;transform:none;
+}
+.quick-form .quick-next:disabled,.quick-form .actions .button:disabled{opacity:.55}
+/* Desktop header only: clean text navigation, with photography retained on the hero
+   and in the mobile menu. Existing breakpoint is 900px. */
+@media(min-width:901px){
+  .header nav a[href="private.html"],.header nav a[href="commercial.html"]{
+    display:inline-block;min-height:0;min-width:0;padding:0;margin:0;
+    background:none;background-image:none;mask-image:none;
+    border:0;box-shadow:none;text-shadow:none;color:#ded6dc;
+  }
+  .header nav a[href="private.html"]:hover,.header nav a[href="commercial.html"]:hover,
+  .header nav a[href="private.html"][aria-current],.header nav a[href="commercial.html"][aria-current]{color:var(--pink)}
+}
+'''
 ENQUIRY = '''<section id="charter-enquiry" class="wrap enquiry-layout quick-enquiry"><div class="enquiry-intro"><span class="eyebrow">CHARTER ENQUIRY</span><h2>Let's plan<br><em>your journey.</em></h2><p>Tell us where you'd like to fly. We'll take it from there.</p><div class="notice"><strong>Enquiry preview</strong><p>Please use test details only until launch. Never enter passport numbers, payment details or sensitive passenger information.</p></div></div>
 <form id="enquiry-form" class="panel enquiry-form quick-form" autocomplete="on" method="post" action="/api/enquiry" novalidate>
 <div class="enquiry-stage" id="journey-stage">
@@ -96,7 +126,7 @@ for file,(title,desc,body) in pages.items():
   nav=[("index.html","Home"),("private.html","Private charter"),("commercial.html","Commercial charter"),("explorer.html","Range explorer"),("about.html","About")]
   links=''.join(f'<a href="{link}"'+(' aria-current="page"' if file==link else '')+f'>{name}</a>' for link,name in nav)
   out=f'''<!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="{desc}"><meta name="theme-color" content="#111013"><title>{title} | Latitude Connections</title><link rel="stylesheet" href="assets/style.css">{'<link rel="stylesheet" href="assets/home-hero-v2.css">' if file=='index.html' else ''}{'<link rel="stylesheet" href="assets/explorer-premium.css">' if file=='explorer.html' else ''}<link rel="stylesheet" href="assets/latitude-refinement.css">{"<link rel=\"stylesheet\" href=\"assets/enquiry-monochrome.css\"><script defer src=\"assets/airports.js\"></script><script defer src=\"assets/site-enquiry-v3.js\"></script>" if file in ('index.html','enquire.html') else '<script defer src="assets/site-email.js"></script>'}{'<script defer src="assets/airports.js"></script><script defer src="assets/geography.js"></script><script defer src="assets/explorer-v2.js"></script>' if file=='explorer.html' else ''}<link rel="stylesheet" href="assets/latitude-finishing.css"></head>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="{desc}"><meta name="theme-color" content="#111013"><title>{title} | Latitude Connections</title><link rel="stylesheet" href="assets/style.css">{'<link rel="stylesheet" href="assets/home-hero-v2.css">' if file=='index.html' else ''}{'<link rel="stylesheet" href="assets/explorer-premium.css">' if file=='explorer.html' else ''}<link rel="stylesheet" href="assets/latitude-refinement.css">{"<link rel=\"stylesheet\" href=\"assets/enquiry-monochrome.css\"><script defer src=\"assets/airports.js\"></script><script defer src=\"assets/site-enquiry-v3.js\"></script>" if file in ('index.html','enquire.html') else '<script defer src="assets/site-email.js"></script>'}{'<script defer src="assets/airports.js"></script><script defer src="assets/geography.js"></script><script defer src="assets/explorer-v2.js"></script>' if file=='explorer.html' else ''}<style>{FINISHING}</style></head>
 <body><a class="skip-link" href="#main">Skip to content</a><header class="header"><div class="header-inner"><a class="brand" href="index.html" aria-label="Latitude Connections home"><span class="brand-mark" aria-hidden="true"><span class="brand-letter">L</span><span class="brand-dot">.</span></span><span class="brand-type">LATITUDE<span>CONNECTIONS</span></span></a><button class="mobile-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu <span>☰</span></button><nav id="nav" aria-label="Main navigation">{links}<a class="mobile-enquiry" href="enquire.html">Charter enquiry</a></nav><a class="header-cta" href="enquire.html">Charter enquiry</a></div></header><main id="main">{body}</main>
 <footer class="footer"><div class="wrap footer-inner"><div><a class="brand" href="index.html" aria-label="Latitude Connections home"><span class="brand-mark" aria-hidden="true"><span class="brand-letter">L</span><span class="brand-dot">.</span></span><span class="brand-type">LATITUDE<span>CONNECTIONS</span></span></a><p>Independent aircraft charter brokerage.</p><p><a href="mailto:enquiries@latitudeconnections.co.uk">enquiries@latitudeconnections.co.uk</a></p></div><div class="footer-links"><a href="private.html">Private charter</a><a href="commercial.html">Commercial charter</a><a href="explorer.html">Range explorer</a><a href="about.html">About Latitude</a><a href="legal.html">Website information</a></div></div><div class="wrap footer-bottom"><span>© Latitude Connections · latitudeconnections.co.uk</span><span>Aircraft operated by independent licensed operators.</span></div></footer></body></html>'''
   Path(file).write_text(out)

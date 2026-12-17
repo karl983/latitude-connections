@@ -1,5 +1,34 @@
 <!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Independent private and commercial aircraft charter brokerage."><meta name="theme-color" content="#111013"><title>Aircraft charter, reimagined | Latitude Connections</title><link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/home-hero-v2.css"><link rel="stylesheet" href="assets/latitude-refinement.css"><link rel="stylesheet" href="assets/enquiry-monochrome.css"><script defer src="assets/airports.js"></script><script defer src="assets/site-enquiry-v3.js"></script><link rel="stylesheet" href="assets/latitude-finishing.css"></head>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Independent private and commercial aircraft charter brokerage."><meta name="theme-color" content="#111013"><title>Aircraft charter, reimagined | Latitude Connections</title><link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/home-hero-v2.css"><link rel="stylesheet" href="assets/latitude-refinement.css"><link rel="stylesheet" href="assets/enquiry-monochrome.css"><script defer src="assets/airports.js"></script><script defer src="assets/site-enquiry-v3.js"></script><style>/* Final Latitude accents — keep the monochrome foundation. */
+.quick-form .trip-options button[aria-pressed="true"],
+.quick-form .passenger-stepper button:not(:disabled){
+  background:linear-gradient(135deg,#f3d9e4,#deb4c8);
+  color:#151015;
+}
+.quick-form .passenger-stepper input{color:#f3d9e4}
+.quick-form .trip-options button:not([aria-pressed="true"]):hover{color:#f3d9e4}
+.quick-form .passenger-stepper button:not(:disabled):hover{background:#f5dce7}
+.quick-form .quick-next,.quick-form .actions .button{
+  background:radial-gradient(ellipse 50% 50% at center,#a97992 0%,#94657e 44%,#4c3344 70%,#100f12 100%);
+  border:0;box-shadow:none;border-radius:0;color:#fff;text-shadow:0 1px 4px #100f12;
+}
+.quick-form .quick-next:hover,.quick-form .actions .button:hover{
+  background:radial-gradient(ellipse 50% 50% at center,#bf91aa 0%,#a87b96 44%,#51394a 70%,#100f12 100%);
+  color:#fff;transform:none;
+}
+.quick-form .quick-next:disabled,.quick-form .actions .button:disabled{opacity:.55}
+/* Desktop header only: clean text navigation, with photography retained on the hero
+   and in the mobile menu. Existing breakpoint is 900px. */
+@media(min-width:901px){
+  .header nav a[href="private.html"],.header nav a[href="commercial.html"]{
+    display:inline-block;min-height:0;min-width:0;padding:0;margin:0;
+    background:none;background-image:none;mask-image:none;
+    border:0;box-shadow:none;text-shadow:none;color:#ded6dc;
+  }
+  .header nav a[href="private.html"]:hover,.header nav a[href="commercial.html"]:hover,
+  .header nav a[href="private.html"][aria-current],.header nav a[href="commercial.html"][aria-current]{color:var(--pink)}
+}
+</style></head>
 <body><a class="skip-link" href="#main">Skip to content</a><header class="header"><div class="header-inner"><a class="brand" href="index.html" aria-label="Latitude Connections home"><span class="brand-mark" aria-hidden="true"><span class="brand-letter">L</span><span class="brand-dot">.</span></span><span class="brand-type">LATITUDE<span>CONNECTIONS</span></span></a><button class="mobile-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu <span>☰</span></button><nav id="nav" aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="private.html">Private charter</a><a href="commercial.html">Commercial charter</a><a href="explorer.html">Range explorer</a><a href="about.html">About</a><a class="mobile-enquiry" href="enquire.html">Charter enquiry</a></nav><a class="header-cta" href="enquire.html">Charter enquiry</a></div></header><main id="main">
 <section class="hero home-hero">
   <div class="hero-content wrap">
