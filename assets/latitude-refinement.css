@@ -1,0 +1,63 @@
+/* Latitude — borderless editorial styling. Logo and navigational map markings are preserved. */
+.header,.footer,.footer-bottom,.closing,.range-teaser,.panel,.services article,.map-panel,.aircraft-item,.route-summary,.route-metric,.status-legend,.preview-head,.explorer-bottom,#enquiry-result,.form-group,.notice,.route-summary .availability,.aircraft-summary{border:0;box-shadow:none}
+.header{background:linear-gradient(180deg,#100f12 70%,#100f12ed)}
+.header-cta,.mobile-toggle,.header nav a[href="private.html"],.header nav a[href="commercial.html"],.home-charter-actions .charter-choice,.home-charter-actions .home-enquire,.button,.button.pink,.button.dark,.button.ghost,.button.light{border:0;box-shadow:none}
+.header-cta,.mobile-toggle,.button.ghost,.button.light{background:radial-gradient(ellipse at center,#30232d 0%,#1a151c 64%,transparent 100%);color:var(--pink)}
+.button.pink,.button.dark{background:linear-gradient(90deg,#392733 0%,#a4778c 24%,#edbed2 50%,#a4778c 76%,#392733 100%);color:#100f12}
+.button.pink:hover,.button.dark:hover{background:linear-gradient(90deg,#623c50,#f6d9e5 50%,#623c50);color:#100f12}
+.home-charter-actions .home-enquire,.home-charter-actions .home-enquire:hover{color:#fff}
+.home-charter-actions .charter-choice,.header nav a[href="private.html"],.header nav a[href="commercial.html"]{mask-image:radial-gradient(ellipse 82% 90% at center,#000 43%,#000b 70%,transparent 100%)}
+.home-charter-actions .charter-choice:hover{color:var(--pink);mask-image:radial-gradient(ellipse 84% 90% at center,#000 52%,#000c 75%,transparent 100%)}
+.header nav a[href="private.html"]:hover,.header nav a[href="commercial.html"]:hover{color:var(--pink)}
+/* Premium full-width chart section flows into the black backdrop. */
+.home-range{position:relative;isolation:isolate;background:radial-gradient(ellipse at 73% 47%,#211b26 0%,#151218 42%,#100f12 77%);color:#f8f1f5;overflow:hidden}
+.home-range .teaser-inner{position:relative;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);min-height:550px;gap:clamp(18px,4vw,65px);padding-top:84px;padding-bottom:84px}
+.home-range .eyebrow{color:#edbed2;letter-spacing:.18em;font-size:10px;margin-bottom:18px}
+.home-range h2{font-size:clamp(2.8rem,5.1vw,5.25rem);line-height:1.06;letter-spacing:-.045em;margin:0 0 24px}
+.home-range h2 em{font-weight:400;color:var(--pink)}
+.home-range p{max-width:405px;line-height:1.85;font-size:1.02rem;color:#d4cbd2;margin-bottom:28px}
+.home-range .button{padding-inline:34px}
+.range-atlas{display:block;position:relative;min-width:0;overflow:hidden;color:inherit;padding:0;margin:0;text-decoration:none}
+.range-atlas:hover{color:inherit}
+.range-atlas canvas{display:block;width:100%;height:clamp(290px,35vw,490px);mask-image:radial-gradient(ellipse 72% 68% at center,#000 47%,#000c 72%,transparent 100%)}
+.atlas-data{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:-9px 0 0;position:relative;padding:0 9px 2px}
+.atlas-data span{display:block;font-size:11px;color:#cbbdc7;line-height:1.4}
+.atlas-data strong{display:block;font-family:var(--serif);font-weight:400;color:#edbed2;font-size:clamp(1.3rem,2.2vw,2.15rem);white-space:nowrap;line-height:1.25;margin-top:5px}
+.atlas-data strong small{font:500 10px var(--sans);letter-spacing:.04em}
+.atlas-caption{display:block;margin:16px 9px 0;font-size:10px;color:#a99da7;line-height:1.6}
+/* Design a spacious enquiry experience without form-card edges. */
+.enquiry-layout{position:relative;isolation:isolate;padding-top:clamp(55px,8vw,115px);padding-bottom:clamp(60px,8vw,110px)}
+.enquiry-layout::before{content:"";position:absolute;z-index:-1;inset:0 -2vw;background:radial-gradient(ellipse at 65% 30%,#1c1720 0%,#131116 51%,transparent 78%);pointer-events:none}
+.enquiry-intro{padding-top:20px}.enquiry-intro h2{font-size:clamp(2.9rem,5vw,5rem);line-height:1.07;letter-spacing:-.045em}.enquiry-intro p{line-height:1.8}
+.enquiry-form.panel{padding:clamp(12px,2.5vw,34px);gap:30px;background:linear-gradient(150deg,#231c26a0, #1b161d50 45%,#100f1200);border-radius:12px}
+.form-group{padding:0 0 9px;gap:18px}
+.form-group legend{font-size:1.35rem;font-family:var(--serif);font-weight:400;color:#f1d5e3;letter-spacing:0;margin-bottom:18px}
+.field{gap:8px}
+.field label,label{font-weight:500;color:#e4d9e2}
+.field input,.field select,.field textarea,textarea,.route-form .field input,.map-selectors .field select{border:0;border-radius:5px;background:linear-gradient(150deg,#2a252d 0%,#211c24 65%,#1b171e 100%);box-shadow:none;color:#faf4f8;min-height:49px}
+.field input:focus,.field textarea:focus,.field select:focus{outline:2px solid #edbed2;outline-offset:2px}
+.charter-options span{border:0;border-radius:5px;background:linear-gradient(150deg,#342a35,#201b23);color:#e9dce6;padding:15px 10px}
+.charter-options input:checked+span{border:0;background:linear-gradient(90deg,#624154,#e6b7ce 50%,#624154);color:#100f12}
+.notice{background:radial-gradient(ellipse at 40% 40%,#302333 0%,#1a151d 64%,transparent 100%);padding:20px 16px;border:0}
+.footer{background:linear-gradient(180deg,#100f12,#0b0a0d 50%);border:0}
+.services article{background:radial-gradient(ellipse at 35% 30%,#241e27,#100f12 90%)}
+/* Range explorer: controls remain legible; the map and comparison list fade into the page. */
+.route-form{background:linear-gradient(135deg,#211b25,#17141a 65%,#100f12);border:0;box-shadow:none}
+.route-summary{padding:24px 0 28px}
+.route-metric{border:0;padding-left:0}
+.route-summary .availability,.aircraft-summary{background:radial-gradient(ellipse at center,#302532,#1d1820 75%,transparent);border:0}
+.map-panel{background:radial-gradient(ellipse at center,#211e28,#100f12 90%);border:0;box-shadow:none;border-radius:0}
+.map-tools,.map-selectors,.map-legend,.map-note{background:transparent;border:0}
+.map-panel canvas{border:0;mask-image:linear-gradient(180deg,transparent,#000 3%,#000 97%,transparent)}
+.zoom-tools button,.swap{border:0;background:linear-gradient(135deg,#302933,#1d1922);box-shadow:none}
+.match-panel{border:0;background:linear-gradient(145deg,#211b24 0%,#161319 66%,#100f12);box-shadow:none}
+.aircraft-item{background:linear-gradient(90deg,#27212b 0%,#1e1922 55%,#161319);border:0;margin-bottom:11px}
+.aircraft-item:hover,.aircraft-item.active{border:0;background:linear-gradient(90deg,#3a2938,#261e2b 65%,#19151d)}
+.aircraft-item.active{box-shadow:inset 4px 0 20px -9px var(--jet-color)}
+.explorer-bottom{border:0;background:radial-gradient(ellipse at 40% 45%,#251b29,#100f12 85%);padding:26px 12px}
+@media(max-width:850px){.home-range .teaser-inner{grid-template-columns:1fr;min-height:0;padding-top:55px;padding-bottom:65px;gap:30px}.home-range h2{font-size:clamp(2.8rem,8vw,4.3rem)}.range-atlas canvas{height:clamp(280px,65vw,440px)}.atlas-data strong{font-size:clamp(1.25rem,4.5vw,1.95rem)}.enquiry-layout::before{inset:0}.enquiry-intro{padding-top:0}.enquiry-form.panel{padding:16px 0;background:none}}
+@media(max-width:700px){.header nav a{border:0}.home-range .teaser-inner{padding-top:42px;padding-bottom:46px;gap:22px}.atlas-data{padding:0;gap:6px}.atlas-data span{font-size:10px}.atlas-data strong small{font-size:9px}.atlas-caption{margin-left:0}.enquiry-layout{padding-top:45px;padding-bottom:55px}.enquiry-form.panel{gap:25px}.form-group legend{font-size:1.3rem}.match-panel{padding:13px 5px}}
+@media(max-width:360px){.atlas-data strong{font-size:1.15rem}.atlas-data strong small{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.button{transition:none}.button:hover{transform:none}}
+/* Preserve visible keyboard focus despite removing decorative borders. */
+a:focus-visible,button:focus-visible,canvas:focus-visible{outline:2px solid #edbed2;outline-offset:4px}
