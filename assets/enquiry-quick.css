@@ -1,0 +1,63 @@
+/* Simple Latitude enquiry: two clear steps, an open/soft-edged flight card. */
+.quick-enquiry{grid-template-columns:minmax(220px,.65fr) minmax(0,1.35fr);gap:clamp(28px,5vw,90px);align-items:start;max-width:1240px;scroll-margin-top:95px}
+.quick-enquiry::before{background:radial-gradient(ellipse at 75% 25%,#302330 0%,#1a151d 40%,#100f1200 75%)}
+.quick-enquiry .enquiry-intro{position:static;padding-top:22px}
+.quick-enquiry .enquiry-intro p{max-width:380px;margin-bottom:18px}
+.quick-enquiry .notice{font-size:12px;padding:10px 0;background:none;color:#bdb0bc;max-width:320px}
+.quick-enquiry .notice p{font-size:12px;margin:4px 0 0;line-height:1.6}
+.quick-form.panel{padding:clamp(22px,3vw,40px);background:linear-gradient(150deg,#2a222d 0%,#1c1720 35%,#151217 80%,#100f12);border:0;border-radius:22px;box-shadow:0 24px 65px #0002;min-width:0}
+.enquiry-stage{display:grid;gap:20px;min-width:0;scroll-margin-top:100px}
+.stage-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.stage-top h3{font:400 clamp(1.6rem,3vw,2.35rem)/1.15 var(--serif);color:#f7edf3;letter-spacing:-.035em;margin:0}
+.stage-count{color:#bca9b7;font-size:11px;white-space:nowrap}
+.quick-form .form-group{gap:13px;padding:0;margin:0}
+.quick-form .form-group legend{font-family:var(--sans);font-size:12px;color:#d6c6d1;font-weight:500;margin:0 0 8px}
+.quick-form .charter-options{gap:7px}
+.quick-form .charter-options span{border-radius:9px;padding:13px 8px;background:linear-gradient(130deg,#3a2e3c,#231e28);font-size:13px;font-weight:600}
+.quick-form .charter-options input:checked+span{background:linear-gradient(135deg,#dbaac3,#bd8aa9);color:#1b1018}
+.travel-controls{display:flex;gap:12px;align-items:end;flex-wrap:wrap}
+.trip-field{flex:1 1 240px;min-width:0}
+.quick-label,.quick-form .field label{font-size:12px;color:#cdbfca;font-weight:500}
+.trip-options{display:flex;gap:4px;flex-wrap:wrap;background:#100e13aa;padding:5px;border-radius:10px}
+.trip-options button{flex:1 1 auto;border:0;padding:11px 8px;min-height:43px;color:#d6c7d2;background:transparent;border-radius:7px;font:600 12px var(--sans);white-space:nowrap;cursor:pointer}
+.trip-options button[aria-pressed="true"]{background:linear-gradient(140deg,#d6a6bd,#a97897);color:#160f16}
+.passenger-field{flex:0 1 153px;min-width:126px}
+.passenger-stepper{display:grid;grid-template-columns:44px minmax(34px,1fr) 44px;gap:2px;background:#100e13aa;padding:5px;border-radius:10px;align-items:center}
+.passenger-stepper button{display:grid;place-items:center;height:43px;border:0;border-radius:8px;background:#342a37;color:#efd4e3;font-size:21px;cursor:pointer}
+.passenger-stepper button:disabled{opacity:.35;cursor:default}
+.quick-form .passenger-stepper input{min-height:43px;padding:0 1px;text-align:center;background:transparent;border:0;appearance:textfield;-moz-appearance:textfield;font-size:16px}
+.passenger-stepper input::-webkit-inner-spin-button,.passenger-stepper input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.route-fields{display:grid;gap:10px}
+.route-inputs{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.quick-form .route-fields .field{gap:4px;padding:13px 15px;background:linear-gradient(140deg,#322a36,#211b25);border-radius:10px;min-width:0}
+.quick-form .route-fields input{font-size:16px;background:transparent;padding:6px 0;min-height:30px;border:0;color:#f7eef4}
+.quick-form .route-fields input::placeholder{color:#c1b1bd}
+#swap-enquiry{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);width:38px;height:38px;border:0;border-radius:50%;background:#533b50;color:#f7dcea;font-size:20px;cursor:pointer}
+.quick-form .route-inputs .field:first-child{padding-right:23px}
+.quick-form .route-inputs .field:nth-child(2){padding-left:23px}
+.date-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.date-row:has(#return-fields[hidden]){grid-template-columns:1fr}
+.date-row input[type=date]{width:100%;color-scheme:dark}
+.quick-form .quick-next,.quick-form .actions .button{width:100%;min-height:54px;font-weight:700;font-size:15px;border-radius:9px;background:linear-gradient(110deg,#b982a1,#edbed2 53%,#c28eab);color:#1b111a;border:0}
+.quick-form .quick-next:hover,.quick-form .actions .button:hover{background:#f5d2e4;transform:none}
+.quick-note{color:#b8aab4;font-size:11px;text-align:center;margin:-10px 0 0}
+.journey-review{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;background:linear-gradient(135deg,#362a37,#241e29);border-radius:10px;min-width:0}
+.journey-review>div{min-width:0;overflow-wrap:anywhere}
+.journey-review strong{display:block;font-size:16px;color:#f5e4ee;font-weight:600}
+.journey-review span{display:block;margin-top:5px;color:#cbbcc8;font-size:12px}
+.journey-review button{flex-shrink:0;padding:8px 2px;border:0;background:none;color:var(--pink);font-size:12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.quick-form .field input,.quick-form .field select,.quick-form .field textarea{font-size:16px;border-radius:8px}
+.extra-requirements{background:linear-gradient(145deg,#2d2431,#1e1922);border:0;border-radius:10px;padding:0 15px}
+.extra-requirements summary{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;list-style:none;color:#f1d6e5;font-size:14px;padding:16px 0}
+.extra-requirements summary::-webkit-details-marker{display:none}
+.extra-requirements summary::before{content:"+";font-size:19px;color:#edbed2;flex-shrink:0}
+.extra-requirements[open] summary::before{content:"−"}
+.extra-requirements summary span{margin-left:auto;color:#c5b5c1;font-size:11px;text-align:right}
+.extra-content{display:grid;gap:20px;padding:5px 0 18px}
+.extra-content .form-group legend{font:400 1.15rem var(--serif);margin-bottom:11px;color:#e8c5d9}
+.quick-form .required-note{font-size:11px;line-height:1.55;margin:0;color:#c5b9c3}
+#enquiry-security{min-width:0;max-width:100%}
+.quick-form #enquiry-result{padding:0}
+@media(max-width:850px){.quick-enquiry{grid-template-columns:1fr;gap:14px;max-width:680px}.quick-enquiry .enquiry-intro{padding:0}.quick-enquiry .enquiry-intro h2{font-size:clamp(2.6rem,8vw,3.75rem)}.quick-enquiry .enquiry-intro p{margin-bottom:8px}.quick-enquiry .notice{max-width:100%}.quick-form.panel{padding:22px;background:linear-gradient(155deg,#29222d,#1b171e 75%,#151217)}}
+@media(max-width:560px){.quick-enquiry{padding-inline:5vw}.quick-form.panel{padding:17px 15px;border-radius:17px}.enquiry-stage{gap:16px}.trip-options button{font-size:12px;padding:10px 7px}.travel-controls{gap:10px;flex-wrap:wrap}.trip-field{flex:1 1 100%}.passenger-field{flex:1 1 100%;display:grid;grid-template-columns:1fr 139px;align-items:center}.route-inputs{grid-template-columns:1fr;gap:9px}.quick-form .route-inputs .field:first-child,.quick-form .route-inputs .field:nth-child(2){padding:12px 48px 12px 13px}#swap-enquiry{left:auto;right:12px;transform:translateY(-50%)}.quick-form .route-fields .field{padding:12px 11px}.date-row{gap:8px}.quick-form .date-row input{font-size:14px}.quick-form .charter-options span{font-size:12px}.quick-enquiry .notice{padding:7px 0}.quick-enquiry .notice p{margin:3px 0}.journey-review strong{font-size:14px}.stage-count{font-size:10px}}
+@media(max-width:350px){.date-row{grid-template-columns:1fr}.quick-form.panel{padding:14px 10px}}
