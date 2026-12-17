@@ -66,7 +66,7 @@ ENQUIRY = '''<section id="charter-enquiry" class="wrap enquiry-layout quick-enqu
 </div></form><noscript><p>Enable JavaScript to prepare your enquiry securely.</p></noscript></section>'''
 
 pages={
-"index.html":("Aircraft charter, reimagined","Independent private and commercial aircraft charter brokerage.",'''
+"index.html":("Aircraft charter, reimagined","Latitude Connections specialises in private jet and commercial aircraft charter to and from Inverness and the Scottish Highlands, with worldwide charter solutions.",'''
 <section class="hero home-hero">
   <div class="hero-content wrap">
     <h1>Highland Roots.<br><em>Global Connections.</em></h1>
@@ -78,7 +78,7 @@ pages={
     </div>
   </div><div class="hero-caption">LATITUDE CONNECTIONS <i></i> Aviation brokerage</div>
 </section>
-<section class="intro wrap home-about"><div><h2>Connecting the Highlands<br><em>to the World.</em></h2></div><p>Based in Inverness, Latitude Connections is an independent aircraft charter brokerage specialising in private jet and commercial aviation. From bespoke private journeys to full aircraft charters, we connect individuals, businesses and travel partners with aircraft operators worldwide.</p></section>
+<section class="intro wrap home-about"><div><h2>Connecting the Highlands<br><em>to the World.</em></h2></div><p>Based in Inverness, the capital of the Scottish Highlands, Latitude Connections is an independent aircraft charter brokerage specialising in private jet and commercial aviation to and from the Highlands, with worldwide charter solutions for individuals, businesses and travel partners.</p></section>
 ''' + ENQUIRY + '''
 '''),
 "private.html":("Private Charter","Bespoke aircraft charter for private and corporate travel.",'''
