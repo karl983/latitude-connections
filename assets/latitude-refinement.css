@@ -6,7 +6,7 @@
 .button.pink,.button.dark{background:linear-gradient(90deg,#392733 0%,#a4778c 24%,#edbed2 50%,#a4778c 76%,#392733 100%);color:#100f12}
 .button.pink:hover,.button.dark:hover{background:linear-gradient(90deg,#623c50,#f6d9e5 50%,#623c50);color:#100f12}
 .home-charter-actions .home-enquire,.home-charter-actions .home-enquire:hover{color:#fff}
-.home-charter-actions .charter-choice,.header nav a[href="private.html"],.header nav a[href="commercial.html"]{mask-image:radial-gradient(ellipse 82% 90% at center,#000 43%,#000b 70%,transparent 100%)}
+.home-charter-actions .charter-choice{mask-image:radial-gradient(ellipse 82% 90% at center,#000 43%,#000b 70%,transparent 100%)}
 .home-charter-actions .charter-choice:hover{color:var(--pink);mask-image:radial-gradient(ellipse 84% 90% at center,#000 52%,#000c 75%,transparent 100%)}
 .header nav a[href="private.html"]:hover,.header nav a[href="commercial.html"]:hover{color:var(--pink)}
 /* Premium full-width chart section flows into the black backdrop. */
