@@ -10,7 +10,12 @@ const CLASSES=[
 {id:'ultra',name:'Ultra-long-range jet',example:'Gulfstream G650ER',range:7500,pax:16,referencePax:8,source:'https://assets.gulfstream.aero/downloads/22_464552_G650ER_Product_Sheet_PROD_DAM.pdf',color:'#f2a79e'}];
 const $=id=>document.getElementById(id),R=3440.065,toRad=Math.PI/180, toDeg=180/Math.PI;
 const airportLabel=a=>a[0]+' — '+a[2]+' ('+a[1]+')';
-function findAirport(s){s=s.trim().toLowerCase();return AIRPORTS.find(a=>[a[0],a[1],a[2],airportLabel(a)].some(x=>x.toLowerCase()===s));}
+const AIRPORT_BY_CODE=new Map(),AIRPORT_BY_NAME=new Map();
+for(const a of AIRPORTS){AIRPORT_BY_CODE.set(a[0].toLowerCase(),a);AIRPORT_BY_CODE.set(a[1].toLowerCase(),a);const n=a[2].toLowerCase();if(!AIRPORT_BY_NAME.has(n))AIRPORT_BY_NAME.set(n,a);}
+function findAirport(s){s=String(s||'').trim().toLowerCase();if(!s)return null;
+ return AIRPORT_BY_CODE.get(s)||AIRPORT_BY_NAME.get(s)||AIRPORT_BY_CODE.get(s.split(' — ')[0])||
+ AIRPORTS.find(a=>airportLabel(a).toLowerCase()===s)||null;
+}
 function distance(a,b){const f1=a[3]*toRad,f2=b[3]*toRad,df=f2-f1,dl=(b[4]-a[4])*toRad;const z=Math.sin(df/2)**2+Math.cos(f1)*Math.cos(f2)*Math.sin(dl/2)**2;return 2*R*Math.asin(Math.sqrt(Math.min(1,z)));}
 // Manufacturer maximum ranges assume specified payload and reserve conditions. Larger
 // passenger groups require operator review rather than a promise of full brochure range.
@@ -18,7 +23,32 @@ const status=(jet,dist,pax)=>pax>jet.pax?['red','Illustrative cabin capacity exc
 let route={a:findAirport('INV'),b:findAirport('BCN'),pax:4,date:''},selected=new Set(['light']),zoom=1,pan={x:0,y:0};
 const canvas=$('range-map'),focus=$('focus-jet');
 let hits=[],renderFrame=0,drag=null;
-for(const a of AIRPORTS){const o=document.createElement('option');o.value=airportLabel(a);o.label=a[1]+' · '+a[2];$('airports').append(o);}
+// A 12,000-option datalist stalls mobile browsers. Only render the best 30 matches
+// as the visitor types; code lookups are indexed and case-insensitive.
+const airportSuggestions=$('airports'),maxSuggestions=30;
+const kindName={L:'International / large',M:'Regional / medium',S:'Small airfield',W:'Seaplane base',H:'Heliport'};
+function updateAirportSuggestions(input){
+ const term=input.value.trim().toLowerCase(),results=[];
+ if(!term){for(const key of ['INV','LHR','FAB','BQH','TEB','JFK','NCE','BCN','DXB','DOH']){const a=findAirport(key);if(a)results.push(a);}}
+ else if(term.length>=2){
+  const direct=findAirport(term);if(direct)results.push(direct);
+  for(const a of AIRPORTS){
+   if(results.length>=maxSuggestions)break;
+   if(results.includes(a))continue;
+   const name=a[2].toLowerCase();
+   if(a[0].toLowerCase().startsWith(term)||a[1].toLowerCase().startsWith(term)||name.startsWith(term)||name.includes(term))results.push(a);
+  }
+ }
+ const fragment=document.createDocumentFragment();
+ for(const a of results){const option=document.createElement('option');option.value=airportLabel(a);option.label=kindName[a[5]]||'Airport';fragment.appendChild(option);}
+ airportSuggestions.replaceChildren(fragment);
+}
+for(const id of ['origin','destination']){
+ const input=$(id);input.setAttribute('autocomplete','off');
+ input.addEventListener('input',()=>updateAirportSuggestions(input));
+ input.addEventListener('focus',()=>updateAirportSuggestions(input));
+}
+updateAirportSuggestions($('origin'));
 const now=new Date();$('date').min=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
 function resetView(){zoom=1;pan={x:0,y:0};requestDraw();}
 function autoFocus(){const one=[...selected];focus.value=one.length===1?one[0]:one.length===CLASSES.length?'all':'custom';}
@@ -152,7 +182,10 @@ function drawMap(){
  }
  marker(route.a,[ox,oy],route.a[2]+' · '+route.a[0],'#efbdd4',true);
  marker(route.b,dest,route.b[0],'#fff',true);
- const candidates=zoom>2?AIRPORTS:MAJOR_CODES.map(findAirport).filter(Boolean);
+ // Only plot local, relevant airport markers at high zoom; the full catalogue
+// remains searchable independently of map marker density.
+const mapRadius=Math.min(5000,Math.max(220,1800/zoom));
+const candidates=zoom>2?AIRPORTS.filter(a=>a[5]!=='H'&&a[5]!=='W'&&distance(route.a,a)<mapRadius).slice(0,300):MAJOR_CODES.map(findAirport).filter(Boolean);
  for(const airport of candidates){if(airport!==route.a&&airport!==route.b)marker(airport,pos(airport[3],airport[4]),airport[0],'#bd9eaf');}
  ctx.restore();
  ctx.font='11px Arial';ctx.fillStyle='#d5c6d2';ctx.fillText('N ↑',16,22);
