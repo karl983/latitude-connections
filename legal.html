@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Important information about the Latitude website preview."><meta name="theme-color" content="#111013"><title>Website Information | Latitude Connections</title><link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/latitude-refinement.css"><script defer src="assets/site.js"></script><style>/* Final Latitude accents — keep the monochrome foundation. */
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Important information about the Latitude website preview."><meta name="theme-color" content="#111013"><title>Website Information | Latitude Connections</title><link rel="stylesheet" href="assets/style.css?v=20261218-text2"><link rel="stylesheet" href="assets/latitude-refinement.css?v=20261218-text2"><script defer src="assets/site.js"></script><style>/* Final Latitude accents — keep the monochrome foundation. */
 .quick-form .trip-options button[aria-pressed="true"],
 .quick-form .passenger-stepper button:not(:disabled){
   background:linear-gradient(135deg,#f3d9e4,#deb4c8);
@@ -27,6 +27,17 @@
   }
   .header nav a[href="private.html"]:hover,.header nav a[href="commercial.html"]:hover,
   .header nav a[href="private.html"][aria-current],.header nav a[href="commercial.html"][aria-current]{color:var(--pink)}
+}
+
+/* Plain text charter navigation on mobile, even if an older stylesheet is cached. */
+@media(max-width:900px){
+ .header nav a[href="private.html"],.header nav a[href="commercial.html"]{
+  display:block;min-height:0;min-width:0;margin:0;padding:13px 0;text-align:left;
+  background:none!important;mask-image:none!important;-webkit-mask-image:none!important;
+  border:0;box-shadow:none;text-shadow:none;color:#ded6dc;
+ }
+ .header nav a[href="private.html"]:hover,.header nav a[href="commercial.html"]:hover,
+ .header nav a[href="private.html"][aria-current],.header nav a[href="commercial.html"][aria-current]{color:var(--pink)}
 }
 </style></head>
 <body><a class="skip-link" href="#main">Skip to content</a><header class="header"><div class="header-inner"><a class="brand" href="index.html" aria-label="Latitude Connections home"><span class="brand-mark" aria-hidden="true"><span class="brand-letter">L</span><span class="brand-dot">.</span></span><span class="brand-type">LATITUDE<span>CONNECTIONS</span></span></a><button class="mobile-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu <span>☰</span></button><nav id="nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="private.html">Private charter</a><a href="commercial.html">Commercial charter</a><a href="explorer.html">Range explorer</a><a href="about.html">About</a><a class="mobile-enquiry" href="enquire.html">Charter enquiry</a></nav><a class="header-cta" href="enquire.html">Charter enquiry</a></div></header><main id="main">
