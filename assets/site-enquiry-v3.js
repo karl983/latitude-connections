@@ -17,7 +17,25 @@ if(enquiry){
  g('travel-date').min=todayISO;g('return-date').min=todayISO;
  const journeyStage=g('journey-stage'),contactStage=g('contact-stage'),extra=g('extra-requirements');
  const tripButtons=[...enquiry.querySelectorAll('[data-journey]')],pax=g('passengers');
- if(typeof AIRPORTS!=='undefined')for(const a of AIRPORTS){const option=document.createElement('option');option.value=a[2]+' ('+a[0]+')';option.label=a[1];g('enquiry-airports').append(option);}
+ // Keep the charter enquiry quick with the enlarged global airport catalogue.
+ // Offer matched airports only; the user can still enter a city or private location.
+ if(typeof AIRPORTS!=='undefined'){
+  const datalist=g('enquiry-airports');
+  const category={L:'Large airport',M:'Regional airport',S:'Small airport',W:'Seaplane base',H:'Heliport'};
+  const suggestions=input=>{
+   const term=input.value.trim().toLowerCase(),matches=[];
+   if(term.length>=2){
+    for(const a of AIRPORTS){
+     if(matches.length>=30)break;
+     if(a[0].toLowerCase().startsWith(term)||a[1].toLowerCase().startsWith(term)||a[2].toLowerCase().includes(term))matches.push(a);
+    }
+   }
+   const fragment=document.createDocumentFragment();
+   for(const a of matches){const option=document.createElement('option');option.value=a[2]+' ('+a[0]+')';option.label=a[1]+' · '+(category[a[5]]||'Airport');fragment.append(option);}
+   datalist.replaceChildren(fragment);
+  };
+  for(const id of ['from','to']){g(id).addEventListener('input',()=>suggestions(g(id)));g(id).addEventListener('focus',()=>suggestions(g(id)));}
+ }
  function updateStepper(){const n=Number(pax.value);g('pax-minus').disabled=!pax.value||n<=Number(pax.min);g('pax-plus').disabled=n>=Number(pax.max);}
  function stepPax(delta){const n=pax.value===''?0:Number(pax.value);pax.value=String(Math.min(Number(pax.max),Math.max(Number(pax.min),n+delta)));updateStepper();invalidateSummary();}
  g('pax-minus').addEventListener('click',()=>stepPax(-1));g('pax-plus').addEventListener('click',()=>stepPax(1));pax.addEventListener('input',updateStepper);
