@@ -118,10 +118,28 @@ pages={
 <section class="intro wrap home-about"><div><h2>Connecting the Highlands<br><em>to the World.</em></h2></div><p>Based in Inverness, the capital of the Scottish Highlands, Latitude Connections is an independent aircraft charter brokerage specialising in private jet and commercial aviation to and from the Highlands, with worldwide charter solutions for individuals, businesses and travel partners.</p></section>
 '''),
 "private.html":("Private Charter","Bespoke aircraft charter for private and corporate travel.",'''
-<section class="hero inner-hero photo-private"><div class="hero-content wrap"><span class="eyebrow">LATITUDE PRIVATE</span><h1>Travel, on<br><em>your terms.</em></h1><p>Private aircraft charter for business, leisure and the journeys in between.</p><div class="actions"><a class="button pink" href="enquire.html?type=private">Request a charter</a><a class="button ghost" href="explorer.html">Range explorer</a></div></div></section>
-<section class="intro wrap"><div><span class="eyebrow ink">BESPOKE PRIVATE AVIATION</span><h2>More than<br>a destination.</h2></div><p>Your journey begins with the people, places and purpose behind it. Latitude can source aircraft options through independent operators, with a focus on the itinerary that fits you.</p></section>
-<section class="wrap services"><article><h3>Executive travel</h3><p>Aircraft sourcing for time-sensitive business journeys and corporate trips.</p></article><article><h3>Golf & leisure</h3><p>Travel together to exceptional courses, resorts and destinations.</p></article><article><h3>Bespoke journeys</h3><p>Explore aircraft options for multi-stop trips, family travel and special occasions.</p></article></section>
-<section class="range-teaser"><div class="wrap teaser-inner"><div><span class="eyebrow">FIND YOUR AIRCRAFT</span><h2>Every aircraft<br>has a different reach.</h2><p>Compare cabin sizes, passenger capacity and indicative nonstop range for your route.</p><a class="button pink" href="explorer.html">Open range explorer</a></div><div class="teaser-orbit" aria-hidden="true"><div></div><div></div><div></div><span class="orbit-origin">✦</span><span class="orbit-city">EXPLORE<br>THE WORLD</span></div></div></section>
+<section class="hero inner-hero photo-private"><div class="hero-content wrap"><span class="eyebrow">LATITUDE PRIVATE</span><h1>Travel, on<br><em>your terms.</em></h1><p>Private aircraft charter for business, leisure and the journeys in between.</p></div><div class="private-hero-links wrap" aria-label="Private charter actions"><a href="enquire.html?type=private">Request a charter</a><a href="explorer.html">Range explorer</a></div></section>
+<section class="intro wrap private-intro"><div><span class="eyebrow ink">BESPOKE PRIVATE AVIATION</span><h2>More than<br>a destination.</h2></div><div class="private-intro-copy"><p>Based in Inverness, Latitude Connections specialises in private aviation to and from the Scottish Highlands, with worldwide charter solutions. Whether you are travelling on business, visiting a Highland estate, playing Scotland's renowned golf courses or planning a personal escape, we tailor our aircraft search to the purpose of your journey.</p><p>We help executive assistants, businesses, travel advisers and private clients source the right aircraft for their itinerary. From time-sensitive executive travel to family holidays, golf trips and multi-stop journeys, we consider passenger numbers, luggage, airport suitability, schedules and individual preferences.</p><p>Our local knowledge helps us identify practical arrival options for the Highlands, including regional airports and helicopter connections where suitable and available. As an independent brokerage, we coordinate with licensed aircraft operators to obtain tailored quotations and help you plan the journey from enquiry through to departure.</p></div></section>
+<section class="wrap services private-services"><article class="service-photo-card executive-photo-card"><h3>Executive travel</h3><p>Discreet charter sourcing for executive assistants, leadership teams and time-sensitive corporate itineraries, with flexible routing shaped around your schedule.</p></article><article class="service-photo-card golf-photo-card"><h3>Golf &amp; leisure</h3><p>Private aircraft options for golf groups, Highland estates, luxury accommodation and leisure travel, taking account of golf clubs and other equipment.</p></article><article class="service-photo-card bespoke-photo-card"><h3>Bespoke journeys</h3><p>Tailored aircraft sourcing for family travel, special occasions and multi-stop itineraries, with aircraft and airport options matched to your requirements.</p></article></section>
+<section class="range-teaser range-teaser-embedded"><div class="wrap"><span class="eyebrow">FIND YOUR AIRCRAFT</span><h2>Explore your aircraft's <em>reach.</em></h2><p>Choose two airports, compare aircraft types and see indicative nonstop reach on the interactive map. Each aircraft class below is a rounded selection card; tap one or more to compare.</p></div></section>
+<section class="explorer wrap embedded-explorer">
+ <form id="route-form" class="route-form panel" autocomplete="off">
+ <div class="field"><label for="origin">Departure airport</label><input id="origin" list="airports" value="INV — Inverness (EGPE)" required></div>
+ <button class="swap" type="button" id="swap" aria-label="Swap departure and destination">⇄</button>
+ <div class="field"><label for="destination">Arrival airport</label><input id="destination" list="airports" value="BCN — Barcelona (LEBL)" required></div>
+ <datalist id="airports"></datalist>
+ <div class="field"><label for="pax">Passengers</label><input id="pax" type="number" min="1" max="19" value="4" required></div>
+ <div class="field"><label for="date">Departure date (optional)</label><input id="date" type="date"></div>
+ <button class="button dark" type="submit">Explore route</button>
+ <p class="form-error" id="route-error" role="alert" hidden></p>
+ </form>
+ <div id="route-summary" class="route-summary"><div class="route-identity"><span class="eyebrow">YOUR ROUTE</span><h2 id="route-name">INV → BCN</h2><p id="route-cities">Inverness to Barcelona</p></div><div class="route-metric"><span>Great-circle distance</span><strong id="distance">—</strong><span>NM · one way</span></div><div class="route-metric route-passengers"><span>Passengers</span><strong id="route-pax">4</strong><span>Travelling</span></div><div class="availability"><span class="dot grey"></span> Live availability not checked</div></div>
+ <div class="explore-grid">
+ <div class="map-panel"><div class="map-tools"><div><span>INTERACTIVE RANGE MAP</span><small id="map-origin-label">Centred on Inverness (INV)</small></div><div class="zoom-tools"><button id="zoom-in" type="button" aria-label="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out">−</button><button id="zoom-reset" type="button" aria-label="Reset map zoom">↺</button></div></div><div class="map-selectors"><div class="field"><label for="focus-jet">Aircraft size</label><select id="focus-jet"><option value="entry">Very light jet</option><option value="light" selected>Light jet</option><option value="midsize">Midsize jet</option><option value="super">Super-midsize jet</option><option value="heavy">Large cabin / long-range</option><option value="ultra">Ultra-long-range jet</option><option value="all">Compare all six</option><option value="custom" disabled>Custom comparison</option></select></div><button id="reset-inverness" class="button light" type="button">Start at Inverness</button></div><canvas id="range-map" tabindex="0" aria-label="Flight range map. Drag to pan; use plus or minus keys to zoom, and arrow keys to move. Select the destination using the airport input or an airport marker." aria-describedby="map-instructions"></canvas><div id="map-legend" class="map-legend"></div><div class="map-note"><span id="map-instructions">Drag to pan, use + / − to zoom, or select an airport marker to change the destination. Solid rings show nominal range; dashed rings show the 80% screening threshold.</span><small class="map-credit">Geography: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>. Indicative only; not for navigation.</small></div></div>
+ <div class="match-panel panel"><span class="eyebrow ink">AIRCRAFT MATCH</span><h3>Choose your aircraft</h3><p>Compare indicative seating and published aircraft range. Select one or more rounded cards to see their reach on the map.</p><div id="aircraft-summary" class="aircraft-summary" aria-live="polite"></div><div id="aircraft-list"></div><div id="legend" class="status-legend"><span><i class="dot green"></i> Within screening range</span><span><i class="dot amber"></i> Requires review</span><span><i class="dot red"></i> Outside range / capacity</span><small>* Indicative seating only. Published ranges are measured with specified passenger loads and test conditions. Higher loads need operator assessment.</small></div></div>
+ </div>
+ <div class="explorer-bottom"><div><h3>Take the next step.</h3><p>Send the itinerary for operator-specific assessment. Range estimates are illustrative only, not flight-planning figures or confirmation of a particular aircraft's availability. Winds, routing, reserves, runway performance, baggage, payload and configuration affect suitability. The 80% threshold is a screening heuristic, not a calculated reserve.</p></div><a id="quote-route" class="button dark" href="enquire.html?type=private">Enquire about this route</a></div>
+</section>
 <section class="wrap closing"><h2>Your next journey awaits.</h2><a class="button dark" href="enquire.html?type=private">Request a charter</a></section>'''),
 "commercial.html":("Commercial Charter","Full aircraft charter sourcing for travel professionals and organisations.",'''
 <section class="hero inner-hero photo-commercial"><div class="hero-content wrap"><span class="eyebrow">LATITUDE COMMERCIAL</span><h1>Global aviation.<br><em>Shared purpose.</em></h1><p>Full aircraft charter solutions for organisations, travel professionals and group journeys.</p><div class="actions"><a class="button pink" href="enquire.html?type=commercial">Discuss your programme</a></div></div></section>
@@ -165,4 +183,86 @@ for file,(title,desc,body) in pages.items():
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="{desc}"><meta name="theme-color" content="#111013"><title>{title} | Latitude Connections</title><link rel="stylesheet" href="assets/style.css">{'<link rel="stylesheet" href="assets/home-hero-v2.css">' if file=='index.html' else ''}{'<link rel="stylesheet" href="assets/explorer-premium.css">' if file=='explorer.html' else ''}<link rel="stylesheet" href="assets/latitude-refinement.css">{"<link rel=\"stylesheet\" href=\"assets/enquiry-monochrome.css\"><script defer src=\"assets/airports.js\"></script><script defer src=\"assets/site-enquiry-v3.js\"></script>" if file in ('index.html','enquire.html') else '<script defer src="assets/site-email.js"></script>'}{'<script defer src="assets/airports.js"></script><script defer src="assets/geography.js"></script><script defer src="assets/explorer-v2.js"></script>' if file=='explorer.html' else ''}<style>{FINISHING}{HOME_LAYOUT if file=='index.html' else ''}</style></head>
 <body><a class="skip-link" href="#main">Skip to content</a><header class="header"><div class="header-inner"><a class="brand" href="index.html" aria-label="Latitude Connections home"><span class="brand-mark" aria-hidden="true"><span class="brand-letter">L</span><span class="brand-dot">.</span></span><span class="brand-type">LATITUDE<span>CONNECTIONS</span></span></a><button class="mobile-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu <span>☰</span></button><nav id="nav" aria-label="Main navigation">{links}<a class="mobile-enquiry" href="enquire.html">Charter enquiry</a></nav><a class="header-cta" href="enquire.html">Charter enquiry</a></div></header><main id="main">{body}</main>
 <footer class="footer"><div class="wrap footer-inner"><div><a class="brand" href="index.html" aria-label="Latitude Connections home"><span class="brand-mark" aria-hidden="true"><span class="brand-letter">L</span><span class="brand-dot">.</span></span><span class="brand-type">LATITUDE<span>CONNECTIONS</span></span></a><p>Independent aircraft charter brokerage.</p><p><a href="mailto:enquiries@latitudeconnections.co.uk">enquiries@latitudeconnections.co.uk</a></p></div><div class="footer-links"><a href="private.html">Private charter</a><a href="commercial.html">Commercial charter</a><a href="explorer.html">Range explorer</a><a href="about.html">About Latitude</a><a href="legal.html">Website information</a></div></div><div class="wrap footer-bottom"><span>© Latitude Connections · latitudeconnections.co.uk</span><span>Aircraft operated by independent licensed operators.</span></div></footer></body></html>'''
+  if file=='private.html':
+    out=out.replace('<link rel="stylesheet" href="assets/latitude-refinement.css">','<link rel="stylesheet" href="assets/latitude-refinement.css"><link rel="stylesheet" href="assets/explorer-premium.css"><link rel="stylesheet" href="assets/explorer-bubbles.css?v=20261218">')
+    out=out.replace('<script defer src="assets/site-email.js"></script>','<script defer src="assets/site.js"></script><script defer src="assets/airports.js"></script><script defer src="assets/geography.js"></script><script defer src="assets/explorer-v2.js"></script>')
+    out=out.replace('</head>','<style>/* Final Latitude accents — keep the monochrome foundation. */
+.quick-form .trip-options button[aria-pressed="true"],
+.quick-form .passenger-stepper button:not(:disabled){
+  background:linear-gradient(135deg,#f3d9e4,#deb4c8);
+  color:#151015;
+}
+.quick-form .passenger-stepper input{color:#f3d9e4}
+.quick-form .trip-options button:not([aria-pressed="true"]):hover{color:#f3d9e4}
+.quick-form .passenger-stepper button:not(:disabled):hover{background:#f5dce7}
+.quick-form .quick-next,.quick-form .actions .button{
+  background:radial-gradient(ellipse 50% 50% at center,#a97992 0%,#94657e 44%,#4c3344 70%,#100f12 100%);
+  border:0;box-shadow:none;border-radius:0;color:#fff;text-shadow:0 1px 4px #100f12;
+}
+.quick-form .quick-next:hover,.quick-form .actions .button:hover{
+  background:radial-gradient(ellipse 50% 50% at center,#bf91aa 0%,#a87b96 44%,#51394a 70%,#100f12 100%);
+  color:#fff;transform:none;
+}
+.quick-form .quick-next:disabled,.quick-form .actions .button:disabled{opacity:.55}
+/* Desktop header only: clean text navigation, with photography retained on the hero
+   and in the mobile menu. Existing breakpoint is 900px. */
+@media(min-width:901px){
+  .header nav a[href="private.html"],.header nav a[href="commercial.html"]{
+    display:inline-block;min-height:0;min-width:0;padding:0;margin:0;
+    background:none;background-image:none;mask-image:none;
+    border:0;box-shadow:none;text-shadow:none;color:#ded6dc;
+  }
+  .header nav a[href="private.html"]:hover,.header nav a[href="commercial.html"]:hover,
+  .header nav a[href="private.html"][aria-current],.header nav a[href="commercial.html"][aria-current]{color:var(--pink)}
+}
+
+/* Plain text charter navigation on mobile, even if an older stylesheet is cached. */
+@media(max-width:900px){
+ .header nav a[href="private.html"],.header nav a[href="commercial.html"]{
+  display:block;min-height:0;min-width:0;margin:0;padding:13px 0;text-align:left;
+  background:none!important;mask-image:none!important;-webkit-mask-image:none!important;
+  border:0;box-shadow:none;text-shadow:none;color:#ded6dc;
+ }
+ .header nav a[href="private.html"]:hover,.header nav a[href="commercial.html"]:hover,
+ .header nav a[href="private.html"][aria-current],.header nav a[href="commercial.html"][aria-current]{color:var(--pink)}
+}
+
+/* Private charter hero — two discreet text-only links at the lower corners. */
+.hero.photo-private .hero-content{padding-bottom:100px}
+.hero.photo-private .private-hero-links{position:absolute;inset:auto 0 12px;width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;z-index:1}
+.private-hero-links a{display:inline-flex;align-items:center;min-height:44px;padding:5px 0;background:none;border:0;box-shadow:none;color:#fff;font-weight:600;font-size:clamp(13px,1.3vw,16px);line-height:1.35;text-shadow:0 1px 5px #000}
+.private-hero-links a:last-child{text-align:right}
+.private-hero-links a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.private-intro{align-items:start;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(28px,5vw,80px)}
+.private-intro-copy p+p{margin-top:16px}
+@media(max-width:700px){
+ .hero.photo-private .hero-content{padding-bottom:90px}
+ .hero.photo-private .private-hero-links{bottom:10px;gap:12px}
+ .private-intro{grid-template-columns:1fr;gap:20px}
+}
+
+/* Photographic service cards: image fills the card, text overlays the lower portion. */
+.private-services article{border-radius:18px;overflow:hidden;min-width:0}
+.private-services article.service-photo-card{
+ display:flex;flex-direction:column;justify-content:flex-end;
+ min-height:clamp(340px,31vw,430px);padding:26px;
+ background-color:#171419;background-size:cover;background-repeat:no-repeat;
+ background-position:center;border:0;color:#fff;
+}
+.private-services article.executive-photo-card{
+ background-image:linear-gradient(180deg,rgba(10,9,11,.02) 0%,rgba(10,9,11,.18) 27%,rgba(10,9,11,.75) 61%,rgba(10,9,11,.94) 100%),url('assets/executive-travel.webp');
+}
+.private-services article.golf-photo-card{
+ background-image:linear-gradient(180deg,rgba(10,9,11,.02) 0%,rgba(10,9,11,.18) 27%,rgba(10,9,11,.75) 61%,rgba(10,9,11,.94) 100%),url('assets/highland-golf-leisure-v2.webp');
+}
+.private-services article.bespoke-photo-card{
+ background-image:linear-gradient(180deg,rgba(10,9,11,.02) 0%,rgba(10,9,11,.18) 27%,rgba(10,9,11,.75) 61%,rgba(10,9,11,.94) 100%),url('assets/bespoke-journeys.webp');
+ background-position:center 60%;
+}
+.private-services article.service-photo-card h3{color:#fff;margin:0 0 12px;text-shadow:0 1px 5px #000}
+.private-services article.service-photo-card p{color:#fff;margin:0;line-height:1.65;text-shadow:0 1px 5px #000}
+@media(max-width:700px){
+ .private-services article.service-photo-card{min-height:340px;padding:22px;border-radius:18px}
+}
+</style></head>',1)
   Path(file).write_text(out)
