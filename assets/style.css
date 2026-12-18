@@ -148,10 +148,10 @@ body{background:var(--black);color:var(--ink);overflow-x:hidden}
  .header nav a{padding:13px 0;border-top:1px solid #fff1}
 }
 
-/* Photographic charter navigation tabs */
-.header nav a[href="private.html"],.header nav a[href="commercial.html"]{display:flex;align-items:center;justify-content:center;min-height:64px;min-width:125px;padding:12px 15px;background-size:cover;background-position:center;color:#fff;text-shadow:0 1px 5px #000;border:1px solid #edbed255}
-.header nav a[href="private.html"]{background-image:linear-gradient(#100f1244,#100f12aa),url('private-sunset.webp')}
-.header nav a[href="commercial.html"]{background-image:linear-gradient(#100f1244,#100f12aa),url('commercial-airbaltic.webp')}
-.header nav a[href="private.html"]:hover,.header nav a[href="commercial.html"]:hover{border-color:var(--pink);color:var(--pink)}
-@media(max-width:1100px) and (min-width:901px){.header nav a[href="private.html"],.header nav a[href="commercial.html"]{min-width:105px;padding:10px 8px}}
-@media(max-width:900px){.header nav a[href="private.html"],.header nav a[href="commercial.html"]{min-height:85px;margin:4px 0}}
+/* Keep charter navigation consistent with the other text links. */
+.header nav a[href="private.html"],.header nav a[href="commercial.html"]{background:none;text-shadow:none}
+
+/* Continue is text-only; preserve the button's hit area and keyboard focus. */
+#enquiry-form button.quick-next,#enquiry-form button.quick-next:hover,#enquiry-form button.quick-next:active,#enquiry-form button.quick-next:disabled{background:none;color:#fff;border:0;box-shadow:none;text-shadow:none;transform:none}
+#enquiry-form button.quick-next:not(:disabled):hover{text-decoration:underline;text-underline-offset:4px}
+#enquiry-form button.quick-next:focus-visible{outline:2px solid #fff;outline-offset:3px}
