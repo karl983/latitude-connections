@@ -1,0 +1,40 @@
+/* Latitude Connections — rounded aircraft range explorer, shared by private and explorer pages. */
+.range-teaser-embedded{padding:clamp(42px,6vw,80px) 0 6px;background:#100f12;color:#f8edf3}
+.range-teaser-embedded .wrap{max-width:1370px}
+.range-teaser-embedded h2{font-family:var(--serif);font-size:clamp(2.5rem,5.5vw,4.8rem);font-weight:400;line-height:1.08;margin:12px 0 14px;letter-spacing:-.035em}
+.range-teaser-embedded h2 em{color:#ebbed4}
+.range-teaser-embedded p{max-width:760px;color:#d5c4d0;font-size:clamp(14px,1.3vw,17px);line-height:1.65}
+.embedded-explorer{padding-top:18px}
+.explorer .route-form{border-radius:26px;padding:clamp(16px,2.5vw,26px);gap:14px}
+.explorer .route-form .field input,.explorer .route-form .field select,
+.explorer .route-form .button,.explorer .route-form .swap{border-radius:16px}
+.explorer .route-summary{gap:14px}
+.explorer .route-summary .route-metric,.explorer .route-summary .route-identity{min-width:0}
+.explorer .map-panel{border-radius:28px;overflow:hidden}
+.explorer .map-tools{border-radius:28px 28px 0 0}
+.explorer .zoom-tools button,.explorer .map-selectors .field select,.explorer .map-selectors .button{border-radius:15px}
+.explorer .match-panel{border-radius:28px;padding:clamp(16px,2vw,25px);background:linear-gradient(145deg,#1e1821,#151218)}
+.explorer .aircraft-summary{border-radius:18px;padding:13px 16px}
+.explorer #aircraft-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.explorer .aircraft-item{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:start;border-radius:25px;border:1px solid #584556;margin:0;padding:17px 15px;min-height:188px;cursor:pointer;background:linear-gradient(140deg,#29212a 0%,#1a161e 100%);box-shadow:0 5px 18px #0002;transition:transform .18s,border-color .18s,box-shadow .18s}
+.explorer .aircraft-item:hover{transform:translateY(-2px);border-color:#eac0d5;box-shadow:0 9px 25px #0005}
+.explorer .aircraft-item:focus-within{outline:2px solid #f0cadd;outline-offset:3px}
+.explorer .aircraft-item.active{border-color:var(--jet-color);background:linear-gradient(145deg,#342635,#211a25);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--jet-color) 30%,transparent),0 8px 26px #0004}
+.explorer .aircraft-item input{width:18px;height:18px;margin-top:2px;cursor:pointer}
+.explorer .aircraft-item .aircraft-title{font-size:clamp(13px,1.1vw,15px);font-weight:700}
+.explorer .aircraft-metrics{gap:8px 12px}
+.explorer .aircraft-metrics strong{font-size:18px}
+.explorer .aircraft-item .spec{font-size:11px;line-height:1.45}
+.explorer .aircraft-item .source{display:inline-block;font-size:10px;margin:6px 0 0;color:#edd0df;text-decoration:underline;text-underline-offset:2px}
+.explorer .aircraft-item .source:hover{color:#fff}
+.explorer .aircraft-item .state{font-size:10px;line-height:1.4}
+.explorer .range-meter{height:6px;border-radius:99px}
+.explorer .range-meter i{border-radius:99px}
+.explorer .explorer-bottom{border-radius:25px;padding:clamp(18px,2.5vw,28px)}
+.explorer .explorer-bottom .button{border-radius:20px}
+.explorer .range-performance-note{font-size:11px;color:#d3bccb;line-height:1.55;margin:12px 0 0}
+@media(max-width:1350px){.explorer #aircraft-list{grid-template-columns:1fr}.explorer .aircraft-item{min-height:0}}
+@media(min-width:851px) and (max-width:1100px){.explorer .route-summary{grid-template-columns:1.2fr 1fr 1fr}.explorer .map-panel canvas{height:520px}}
+@media(max-width:850px){.explorer #aircraft-list{grid-template-columns:repeat(2,minmax(0,1fr))}.explorer .aircraft-item{min-height:0}}
+@media(max-width:620px){.explorer #aircraft-list{grid-template-columns:1fr}.explorer .aircraft-item{padding:16px 17px;border-radius:22px}.explorer .map-panel,.explorer .match-panel{border-radius:22px}.explorer .route-form{border-radius:22px}.range-teaser-embedded{padding-top:38px}.explorer .route-summary{grid-template-columns:1fr 1fr}.explorer .map-tools{border-radius:22px 22px 0 0}}
+@media(prefers-reduced-motion:reduce){.explorer .aircraft-item{transition:none}.explorer .aircraft-item:hover{transform:none}}
