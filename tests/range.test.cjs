@@ -18,5 +18,14 @@ assert.equal(status(CLASSES[1],1800,4)[0],'amber');
 assert.equal(status(CLASSES[1],2500,4)[0],'red');
 assert.equal(status(CLASSES[1],1000,7)[0],'red');
 assert.ok(CLASSES.every(c=>c.pax>0&&c.range>0));
+assert.ok(AIRPORTS.length>=11000,'expected broad global airport coverage');
+const byType=Object.groupBy(AIRPORTS,a=>a[5]);
+for(const type of ['L','M','S','H','W'])assert.ok(byType[type]?.length>0,'missing type '+type);
+assert.ok(AIRPORTS.every(a=>a.length===6),'airport row schema must include type');
+assert.equal(findAirport('EGPE'),inv,'ICAO lookup should find Inverness');
+assert.equal(findAirport('lebl'),bcn,'ICAO lookup should be case-insensitive');
+assert.equal(findAirport('inv'),inv,'IATA lookup should be case-insensitive');
+assert.equal(findAirport(airportLabel(inv)),inv);
+
 console.log('PASS: airport lookup, '+AIRPORTS.length+' unique airports, great-circle distances, traffic-light screening.');
 console.log('INV–BCN: '+Math.round(distance(inv,bcn))+' NM; INV–TEB: '+Math.round(distance(inv,teb))+' NM.');
