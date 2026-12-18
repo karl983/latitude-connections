@@ -2,17 +2,19 @@
 // Representative aircraft class data, example manufacturer maximum ranges.
 // Seat assumptions are illustrative cabin configurations, not model maxima.
 const CLASSES=[
-{id:'entry',name:'Very light jet',example:'e.g. Phenom 100EX',range:1178,pax:4,color:'#f0bbda'},
-{id:'light',name:'Light jet',example:'e.g. Phenom 300E',range:2010,pax:6,color:'#f7d190'},
-{id:'midsize',name:'Midsize jet',example:'e.g. Praetor 500',range:3340,pax:8,color:'#96d7d2'},
-{id:'super',name:'Super-midsize jet',example:'e.g. Praetor 600',range:4018,pax:9,color:'#c1b1ff'},
-{id:'heavy',name:'Large cabin / long-range',example:'e.g. Gulfstream G600',range:6600,pax:12,color:'#a1c4fb'},
-{id:'ultra',name:'Ultra-long-range jet',example:'e.g. Gulfstream G650ER',range:7500,pax:16,color:'#f2a79e'}];
+{id:'entry',name:'Very light jet',example:'Phenom 100EX',range:1178,pax:4,referencePax:4,source:'https://embraer.com/media/ssbdzd1m/brochure-phenom-100ex-40-fb-digital.pdf',color:'#f0bbda'},
+{id:'light',name:'Light jet',example:'Phenom 300E',range:2010,pax:6,referencePax:5,source:'https://www.embraer.com/media/rboe5b55/brochure-phenom-300e-18-fb-eletronic.pdf',color:'#f7d190'},
+{id:'midsize',name:'Midsize jet',example:'Praetor 500',range:3340,pax:8,referencePax:4,source:'https://embraer.com/media/gs1dmsid/brochure-praetor-500e-electronic-1.pdf',color:'#96d7d2'},
+{id:'super',name:'Super-midsize jet',example:'Praetor 600',range:4018,pax:9,referencePax:4,source:'https://embraer.com/media/yfufdghb/brochure-praetor-600e-digital.pdf',color:'#c1b1ff'},
+{id:'heavy',name:'Large cabin / long-range',example:'Gulfstream G600',range:6600,pax:12,referencePax:8,source:'https://www.gulfstream.com/en/g600/',color:'#a1c4fb'},
+{id:'ultra',name:'Ultra-long-range jet',example:'Gulfstream G650ER',range:7500,pax:16,referencePax:8,source:'https://assets.gulfstream.aero/downloads/22_464552_G650ER_Product_Sheet_PROD_DAM.pdf',color:'#f2a79e'}];
 const $=id=>document.getElementById(id),R=3440.065,toRad=Math.PI/180, toDeg=180/Math.PI;
 const airportLabel=a=>a[0]+' — '+a[2]+' ('+a[1]+')';
 function findAirport(s){s=s.trim().toLowerCase();return AIRPORTS.find(a=>[a[0],a[1],a[2],airportLabel(a)].some(x=>x.toLowerCase()===s));}
 function distance(a,b){const f1=a[3]*toRad,f2=b[3]*toRad,df=f2-f1,dl=(b[4]-a[4])*toRad;const z=Math.sin(df/2)**2+Math.cos(f1)*Math.cos(f2)*Math.sin(dl/2)**2;return 2*R*Math.asin(Math.sqrt(Math.min(1,z)));}
-const status=(jet,dist,pax)=>pax>jet.pax?['red','Passenger capacity exceeded']:dist>jet.range?['red','Outside nominal nonstop range']:dist>jet.range*.8?['amber','Near range limit — review']:['green','Within screening range'];
+// Manufacturer maximum ranges assume specified payload and reserve conditions. Larger
+// passenger groups require operator review rather than a promise of full brochure range.
+const status=(jet,dist,pax)=>pax>jet.pax?['red','Illustrative cabin capacity exceeded']:dist>jet.range?['red','Beyond published example range']:pax>jet.referencePax?['amber','Higher payload — operator review']:dist>jet.range*.8?['amber','Near published range — review']:['green','Within initial range screen'];
 let route={a:findAirport('INV'),b:findAirport('BCN'),pax:4,date:''},selected=new Set(['light']),zoom=1,pan={x:0,y:0};
 const canvas=$('range-map'),focus=$('focus-jet');
 let hits=[],renderFrame=0,drag=null;
@@ -64,7 +66,7 @@ function render(){
  list.replaceChildren();for(const jet of CLASSES){
    const [kind,label]=status(jet,dist,route.pax),row=document.createElement('label');row.className='aircraft-item'+(selected.has(jet.id)?' active':'');row.style.setProperty('--jet-color',jet.color);
    const pct=Math.round(100*dist/jet.range);
-   row.innerHTML='<input type="checkbox" '+(selected.has(jet.id)?'checked':'')+' aria-label="Plot '+jet.name+'" data-jet="'+jet.id+'"><span class="aircraft-detail"><span class="aircraft-title"><i class="class-key" aria-hidden="true"></i>'+jet.name+'</span><span class="spec">'+jet.example+'</span><span class="aircraft-metrics"><span><strong>'+jet.range.toLocaleString('en-GB')+'</strong> NM</span><span><strong>'+jet.pax+'</strong> seats*</span></span><span class="range-use"><span>Route vs nominal range</span><strong>'+pct+'%</strong></span><span class="range-meter" aria-hidden="true"><i style="width:'+Math.min(100,pct)+'%"></i></span><span class="state '+kind+'"><i class="dot '+kind+'"></i>'+label+'</span></span>';
+   row.innerHTML='<input type="checkbox" '+(selected.has(jet.id)?'checked':'')+' aria-label="Plot '+jet.name+'" data-jet="'+jet.id+'"><span class="aircraft-detail"><span class="aircraft-title"><i class="class-key" aria-hidden="true"></i>'+jet.name+'</span><span class="spec">'+jet.example+'</span><span class="aircraft-metrics"><span><strong>'+jet.range.toLocaleString('en-GB')+'</strong> NM</span><span><strong>'+jet.pax+'</strong> seats*</span></span><span class="range-use"><span>Route vs published range</span><strong>'+pct+'%</strong></span><span class="range-meter" aria-hidden="true"><i style="width:'+Math.min(100,pct)+'%"></i></span><span class="state '+kind+'"><i class="dot '+kind+'"></i>'+label+'</span><span class="spec">Published range at '+jet.referencePax+' occupants/passengers under manufacturer test conditions.</span><a class="source" href="'+jet.source+'" target="_blank" rel="noopener noreferrer">Manufacturer specification ↗</a></span>';
    const box=row.querySelector('input');
    box.addEventListener('change',()=>{if(box.checked)selected.add(jet.id);else if(selected.size>1)selected.delete(jet.id);else{box.checked=true;return;}resetView();render();});list.append(row);
  }
