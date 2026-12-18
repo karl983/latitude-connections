@@ -12,7 +12,7 @@ Pages: homepage, private charter, commercial charter, aircraft range explorer, e
 - Red: nominal range or illustrative seat assumption exceeded.
 - Grey: real aircraft availability not checked.
 
-Class ranges use representative examples, with illustrative seat assumptions. Manufacturer source references:
+The private-charter page now embeds the same interactive range explorer directly beneath “Find Your Aircraft”. Responsive, rounded aircraft selection cards are shared between the embedded and standalone explorer.\n\nClass ranges use manufacturer-published representative examples, with illustrative cabin seat assumptions. Manufacturer range test loads differ from the displayed seating capacity; when requested passengers exceed the range reference load, suitability is flagged for operator review. Manufacturer source references:
 - Embraer business jet portfolio: https://www.embraer.com/media/yfufdghb/brochure-praetor-600e-digital.pdf
 - Gulfstream G600: https://www.gulfstream.com/en/g600/
 - Gulfstream G650ER: https://www.gulfstream.com/en/our-story/
