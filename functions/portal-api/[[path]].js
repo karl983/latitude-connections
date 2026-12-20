@@ -28,6 +28,11 @@ export function parseEnquiry(raw){
    active=label;fields[label]=line.slice(colon+1).trim();
   }else if(active&&line.trim())fields[active]+='\n'+line.trim();
  }
+ return enquiryDraft(type,fields,source);
+}
+export function enquiryDraft(type,fields,source){
+ if(!['private','commercial'].includes(type)||!fields||typeof fields!=='object')throw Error('Invalid enquiry data.');
+ const safeFields={};for(const label of enquiryLabels)if(Object.hasOwn(fields,label))safeFields[label]=str(fields[label],2000);fields=safeFields;source=str(source,18000);
  const get=k=>fields[k]==='Not specified'?'':fields[k]||'';
  const reference=required(get('Reference'),12);if(!/^LC-[A-F0-9]{8}$/.test(reference))throw Error('Missing or invalid enquiry reference.');
  const from=required(get('Departure'),120),to=required(get('Destination'),120),depart=date(get('Departure date')),returnDate=get('Return date')?date(get('Return date')):'',journey=get('Journey'),pax=Number(get('Passengers'));
@@ -51,28 +56,60 @@ export function validate(input,{draft=false}={}){
   return {id:String(i+1),aircraft:t(o.aircraft,100),category:t(o.category,60),seats,flightTime:str(o.flightTime,60),luggage:str(o.luggage,160),notes:str(o.notes,1200),included:t(o.included,700),excluded:str(o.excluded,700),photo:photoKeys.includes(o.photo)?o.photo:'none',operator:t(o.operator,150),cost,price,source:t(o.source,200),operatorExpiry:Number.isFinite(operatorExpiry)?new Date(operatorExpiry).toISOString():''};
  });
  const q={client:required(input.client,150),email:str(input.email,200),from:required(input.from,120),to:required(input.to,120),depart,returnDate,pax,journey,expires,notes,options};
- if(input.enquiry?.raw)q.enquiry=parseEnquiry(input.enquiry.raw).enquiry;
+ if(input.enquiry?.raw)q.enquiry=enquiryDraft(input.enquiry.type,input.enquiry.fields,input.enquiry.raw).enquiry;
  return q;
 }
 export function customerView(row){const q=JSON.parse(row.data);return {reference:row.id,from:q.from,to:q.to,depart:q.depart,returnDate:q.returnDate,pax:q.pax,journey:q.journey||(q.returnDate?'Return':'One way'),expires:q.expires,notes:q.notes,selected:row.selection||null,options:q.options.map(({id,aircraft,category,seats,flightTime,luggage,notes,included,excluded,photo,price,operator})=>({id,aircraft,category,seats,flightTime,luggage,notes,included,excluded,photo,price,operator}))};}
 async function limit(db,key,cap){const window=Math.floor(Date.now()/900000);if(Math.random()<0.05)await db.prepare('DELETE FROM portal_limits WHERE window<?').bind(window-4).run();const row=await db.prepare('INSERT INTO portal_limits (key, window, count) VALUES (?, ?, 1) ON CONFLICT(key,window) DO UPDATE SET count=count+1 RETURNING count').bind(key,window).first();return row.count<=cap;}
 const expiryOk=row=>row&&row.status==='issued'&&row.expires_at>Date.now();
-export async function onRequest({request:req,env,params}){const db=env.PORTAL_DB,secret=env.PORTAL_SESSION_SECRET,pw=env.PORTAL_ADMIN_PASSWORD,url=new URL(req.url),minLength=/^[a-z0-9-]+\.latitude-connections\.pages\.dev$/.test(url.hostname)?8:15;if(!db||!secret||secret.length<32||!pw||pw.length<minLength){console.warn('Portal configuration incomplete',{databaseBound:!!db,sessionSecretConfigured:!!secret&&secret.length>=32,adminPasswordConfigured:!!pw&&pw.length>=minLength});return json({error:'Charter portal is not configured. Contact Latitude Connections.'},503);}const path=(params.path||[]).join('/'),method=req.method;try{
- const sessionKey=await sign('latitude-session-v2:'+pw,secret);
+// Production data is never exposed on immutable or root Pages preview hosts.
+const previewHost=host=>/^[a-z0-9-]+\.latitude-connections\.pages\.dev$/.test(host);
+const productionHost=host=>host==='latitudeconnections.co.uk';
+const decode64url=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(s.length/4)*4,'=')),c=>c.charCodeAt(0));
+const decodeJwtPart=s=>JSON.parse(new TextDecoder().decode(decode64url(s)));
+export async function accessIdentity(req,env){
+ try{
+  const issuer=env.PORTAL_ACCESS_ISSUER,aud=env.PORTAL_ACCESS_AUD,allowed=(env.PORTAL_ALLOWED_EMAILS||'').split(',').map(x=>x.trim().toLowerCase()).filter(Boolean);
+  if(!/^https:\/\/[a-z0-9-]+\.cloudflareaccess\.com$/.test(issuer||'')||!aud||!allowed.length)return null;
+  const token=req.headers.get('Cf-Access-Jwt-Assertion')||'';
+  if(token.length>12000)return null;
+  const parts=token.split('.');if(parts.length!==3)return null;
+  const [h,payload,sig]=parts,header=decodeJwtPart(h),claims=decodeJwtPart(payload),now=Math.floor(Date.now()/1000);
+  if(header.alg!=='RS256'||typeof header.kid!=='string'||claims.iss!==issuer||!Array.isArray(claims.aud)||!claims.aud.includes(aud)||!Number.isFinite(claims.exp)||claims.exp<=now||claims.nbf&&claims.nbf>now||typeof claims.email!=='string'||!allowed.includes(claims.email.toLowerCase()))return null;
+  const response=await fetch(issuer+'/cdn-cgi/access/certs',{cf:{cacheTtl:300,cacheEverything:true}});if(!response.ok)return null;
+  const certs=await response.json(),jwk=certs.keys?.find(k=>k.kid===header.kid&&k.kty==='RSA');if(!jwk)return null;
+  const key=await crypto.subtle.importKey('jwk',jwk,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);
+  return await crypto.subtle.verify('RSASSA-PKCS1-v1_5',key,decode64url(sig),encoder.encode(h+'.'+payload))?claims.email:null;
+ }catch{return null;}
+}
+export async function onRequest({request:req,env,params}){const db=env.PORTAL_DB,secret=env.PORTAL_SESSION_SECRET,pw=env.PORTAL_ADMIN_PASSWORD,url=new URL(req.url),preview=previewHost(url.hostname),production=productionHost(url.hostname);if(!db||!preview&&!production||preview&&(!secret||secret.length<32||!pw||pw.length<8)||production&&(!env.PORTAL_ACCESS_ISSUER||!env.PORTAL_ACCESS_AUD||!env.PORTAL_ALLOWED_EMAILS)){console.warn('Portal configuration incomplete',{databaseBound:!!db,sessionSecretConfigured:!!secret&&secret.length>=32,adminPasswordConfigured:!!pw&&pw.length>=8});return json({error:'Charter portal is not configured. Contact Latitude Connections.'},503);}const path=(params.path||[]).join('/'),method=req.method;try{
+ const sessionKey=preview?await sign('latitude-session-v2:'+pw,secret):'';
  if(method==='POST'&&req.headers.get('Origin')!==url.origin)return json({error:'Origin denied.'},403);
  if(method!=='GET'&&method!=='POST')return json({error:'Method not allowed.'},405);
  let input={};if(method==='POST'){if(!req.headers.get('Content-Type')?.startsWith('application/json'))return json({error:'JSON required.'},415);const body=await req.text();if(body.length>60000)return json({error:'Request too large.'},413);try{input=JSON.parse(body);}catch{return json({error:'Invalid JSON.'},400);}}
- if(path==='login'&&method==='POST'){const ip=await digest(req.headers.get('CF-Connecting-IP')||'unknown');if(!await limit(db,'login:'+ip,8)||!await limit(db,'login:global',60))return json({error:'Too many sign-in attempts. Try again in 15 minutes.'},429);if(!timingEqual(await digest(typeof input.password==='string'?input.password:''),await digest(pw)))return json({error:'Incorrect access password.'},401);const seconds=input.remember===true?2592000:28800;const val=`${Date.now()+seconds*1000}.${random()}`;return json({ok:true},200,{'Set-Cookie':cookie(`${val}.${await sign(val,sessionKey)}`,seconds)});}
+ if(path==='login'&&method==='POST'){if(!preview)return json({error:'Production access uses your authorised email sign-in.'},403);const ip=await digest(req.headers.get('CF-Connecting-IP')||'unknown');if(!await limit(db,'login:'+ip,8)||!await limit(db,'login:global',60))return json({error:'Too many sign-in attempts. Try again in 15 minutes.'},429);if(!timingEqual(await digest(typeof input.password==='string'?input.password:''),await digest(pw)))return json({error:'Incorrect access password.'},401);const seconds=input.remember===true?2592000:28800;const val=`${Date.now()+seconds*1000}.${random()}`;return json({ok:true},200,{'Set-Cookie':cookie(`${val}.${await sign(val,sessionKey)}`,seconds)});}
  if(path==='logout'&&method==='POST')return json({ok:true},200,{'Set-Cookie':cookie('')});
  if(path==='proposal'&&method==='POST'){const token=input.token;if(typeof token!=='string'||!/^([a-f0-9]{64})$/.test(token))return json({error:'Proposal link is invalid or expired.'},404);const row=await db.prepare('SELECT * FROM portal_quotes WHERE token_hash=?').bind(await digest(token)).first();if(!expiryOk(row))return json({error:'Proposal link is invalid, revoked or expired. Please contact Latitude.'},404);return json(customerView(row));}
  if(path==='select'&&method==='POST'){const token=input.token;if(typeof token!=='string'||!/^([a-f0-9]{64})$/.test(token))return json({error:'Invalid proposal.'},404);const row=await db.prepare('SELECT * FROM portal_quotes WHERE token_hash=?').bind(await digest(token)).first();if(!expiryOk(row))return json({error:'Proposal expired or withdrawn.'},404);if(!JSON.parse(row.data).options.some(o=>o.id===input.option))return json({error:'Invalid aircraft selection.'},400);const result=await db.prepare("UPDATE portal_quotes SET selection=?, selected_at=? WHERE id=? AND status='issued' AND expires_at>? AND token_hash=? AND selection IS NULL").bind(input.option,Date.now(),row.id,Date.now(),await digest(token)).run();if(!result.meta.changes)return json({error:'A preference was already recorded or this proposal is unavailable. Contact Latitude to change your choice.'},409);return json({ok:true});}
- if(!await authorised(req,sessionKey))return json({error:'Sign in required.'},401);
+ if(preview?!await authorised(req,sessionKey):!await accessIdentity(req,env))return json({error:'Sign in required.'},401);
  if(path==='session'&&method==='GET')return json({ok:true});
  if(path==='quotes'&&method==='GET'){const {results}=await db.prepare('SELECT id,status,data,expires_at,selection,selected_at,updated_at FROM portal_quotes ORDER BY updated_at DESC LIMIT 200').all();return json({quotes:results.map(r=>({...r,data:JSON.parse(r.data)}))});}
+ if(path==='enquiries'&&method==='GET'){
+  const {results}=await db.prepare('SELECT reference,received_at,data FROM portal_enquiries ORDER BY received_at DESC LIMIT 200').all();
+  return json({enquiries:results.map(row=>{const e=JSON.parse(row.data),f=e.fields;return {reference:row.reference,received_at:row.received_at,type:e.type,from:f.Departure,to:f.Destination,client:f['Full name'],pax:f.Passengers,journey:f.Journey,depart:f['Departure date']};})});
+ }
+ if(path==='convert-enquiry'&&method==='POST'){
+  if(typeof input.reference!=='string'||!/^LC-[A-F0-9]{8}$/.test(input.reference))return json({error:'Invalid enquiry reference.'},400);
+  const id='LC-ENQ-'+input.reference.slice(3),row=await db.prepare('SELECT data FROM portal_enquiries WHERE reference=?').bind(input.reference).first();
+  if(!row){const existing=await db.prepare('SELECT id FROM portal_quotes WHERE id=?').bind(id).first();return existing?json({id,existing:true}):json({error:'Enquiry not found.'},404);}
+  let q;try{const e=JSON.parse(row.data);q=enquiryDraft(e.type,e.fields,e.raw);if(q.enquiry.reference!==input.reference)throw Error('Reference mismatch.');}catch(e){return json({error:'Enquiry cannot be converted. Use the original email instead.'},400);}
+  const [result]=await db.batch([db.prepare("INSERT OR IGNORE INTO portal_quotes(id,status,data,expires_at,updated_at) VALUES(?,'draft',?,?,?)").bind(id,JSON.stringify(q),q.expires,Date.now()),db.prepare('DELETE FROM portal_enquiries WHERE reference=?').bind(input.reference)]);
+  return json({id,existing:!result.meta.changes});
+ }
  if(path==='import-enquiry'&&method==='POST'){
   let q;try{q=parseEnquiry(input.raw);}catch(e){return json({error:e.message},400);}
   const id='LC-ENQ-'+q.enquiry.reference.slice(3);
-  const result=await db.prepare("INSERT OR IGNORE INTO portal_quotes(id,status,data,expires_at,updated_at) VALUES(?,'draft',?,?,?)").bind(id,JSON.stringify(q),q.expires,Date.now()).run();
+  const [result]=await db.batch([db.prepare("INSERT OR IGNORE INTO portal_quotes(id,status,data,expires_at,updated_at) VALUES(?,'draft',?,?,?)").bind(id,JSON.stringify(q),q.expires,Date.now()),db.prepare("DELETE FROM portal_enquiries WHERE reference=?").bind(q.enquiry.reference)]);
   return json({id,existing:!result.meta.changes});
  }
  if(path==='save'&&method==='POST'){let q;try{q=validate(input.data,{draft:true});}catch(e){return json({error:e.message},400);}const id=input.id||'LC-'+random().slice(0,12).toUpperCase();if(input.id){const original=await db.prepare('SELECT data FROM portal_quotes WHERE id=?').bind(id).first();if(original){const originalEnquiry=JSON.parse(original.data).enquiry;if(originalEnquiry)q.enquiry=originalEnquiry;}const r=await db.prepare("UPDATE portal_quotes SET data=?, expires_at=?, updated_at=? WHERE id=? AND status='draft'").bind(JSON.stringify(q),q.expires,Date.now(),id).run();if(!r.meta.changes)return json({error:'Issued proposals cannot be edited. Create a new draft.'},409);}else await db.prepare("INSERT INTO portal_quotes(id,status,data,expires_at,updated_at) VALUES(?,'draft',?,?,?)").bind(id,JSON.stringify(q),q.expires,Date.now()).run();return json({id});}
