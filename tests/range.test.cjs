@@ -27,6 +27,7 @@ assert.equal(findAirport('EGPE'),inv,'ICAO lookup should find Inverness');
 assert.equal(findAirport('lebl'),bcn,'ICAO lookup should be case-insensitive');
 assert.equal(findAirport('inv'),inv,'IATA lookup should be case-insensitive');
 assert.equal(findAirport(airportLabel(inv)),inv);
+assert.equal(findAirport('INV — Inverness (EGPE)'),inv);
 assert.equal(findAirport('AIP')[2],'Adampur Airport');
 assert.equal(findAirport('MTF')[2],'Mizan Teferi Airport');
 

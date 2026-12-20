@@ -15,7 +15,9 @@ const airportLabel=a=>a[0]+' — '+a[2]+' ('+a[1]+')';
 const AIRPORT_BY_CODE=new Map(),AIRPORT_BY_ALT=new Map(),AIRPORT_BY_NAME=new Map(),AIRPORT_BY_LABEL=new Map();
 for(const a of AIRPORTS){AIRPORT_BY_CODE.set(a[0].toLowerCase(),a);AIRPORT_BY_ALT.set(a[1].toLowerCase(),a);AIRPORT_BY_LABEL.set(airportLabel(a).toLowerCase(),a);const n=a[2].toLowerCase();if(!AIRPORT_BY_NAME.has(n))AIRPORT_BY_NAME.set(n,a);}
 function findAirport(s){s=String(s||'').trim().toLowerCase();if(!s)return null;
- return AIRPORT_BY_LABEL.get(s)||AIRPORT_BY_CODE.get(s)||AIRPORT_BY_ALT.get(s)||AIRPORT_BY_NAME.get(s)||null;
+ const exact=AIRPORT_BY_LABEL.get(s)||AIRPORT_BY_CODE.get(s)||AIRPORT_BY_ALT.get(s)||AIRPORT_BY_NAME.get(s);if(exact)return exact;
+ const label=s.match(/^([^ ]+) — .+ \(([^)]+)\)$/),candidate=label&&AIRPORT_BY_CODE.get(label[1]);
+ return candidate&&candidate[1].toLowerCase()===label[2]?candidate:null;
 }
 function distance(a,b){const f1=a[3]*toRad,f2=b[3]*toRad,df=f2-f1,dl=(b[4]-a[4])*toRad;const z=Math.sin(df/2)**2+Math.cos(f1)*Math.cos(f2)*Math.sin(dl/2)**2;return 2*R*Math.asin(Math.sqrt(Math.min(1,z)));}
 // Manufacturer maximum ranges assume specified payload and reserve conditions. Larger
