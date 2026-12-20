@@ -14,3 +14,11 @@ CREATE TABLE IF NOT EXISTS portal_limits (
  count INTEGER NOT NULL,
  PRIMARY KEY (key,window)
 );
+
+-- Incoming website enquiries, written exclusively by the validated enquiry Worker.
+CREATE TABLE IF NOT EXISTS portal_enquiries (
+ reference TEXT PRIMARY KEY,
+ received_at INTEGER NOT NULL,
+ data TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS portal_enquiries_received ON portal_enquiries(received_at DESC);
