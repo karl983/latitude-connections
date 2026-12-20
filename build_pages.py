@@ -1,4 +1,10 @@
 from pathlib import Path
+
+# Historical generator: the live HTML has diverged substantially from these templates.
+# Running this file would overwrite current legal, consent, SEO and service-page work.
+if __name__ == '__main__':
+    raise SystemExit('Legacy generator disabled. Edit the checked-in HTML/CSS/JS directly; see README.md.')
+
 HOME_LAYOUT = r'''/* Homepage layout: enquiry first, photographic charter choices below. */
 .home-hero{min-height:clamp(430px,43vw,610px)}
 .home-hero .hero-content{padding-top:62px;padding-bottom:88px}
