@@ -7,7 +7,8 @@ const a=vm.runInContext('({AIRPORTS,CLASSES,findAirport,airportLabel,distance,st
 const {AIRPORTS,CLASSES,findAirport,airportLabel,distance,status}=a;
 assert.equal(AIRPORTS.length,new Set(AIRPORTS.map(a=>a[0])).size);
 assert.equal(AIRPORTS.length,new Set(AIRPORTS.map(a=>a[1])).size);
-for(const a of AIRPORTS){assert.ok(Math.abs(a[3])<=90&&Math.abs(a[4])<=180);assert.equal(findAirport(a[0]),a);assert.equal(findAirport(a[1]),a);assert.equal(findAirport(airportLabel(a)),a);}
+const primaryByCode=new Map(AIRPORTS.map(a=>[a[0].toLowerCase(),a]));
+for(const a of AIRPORTS){assert.ok(Math.abs(a[3])<=90&&Math.abs(a[4])<=180);assert.equal(findAirport(a[0]),a);assert.equal(findAirport(a[1]),primaryByCode.get(a[1].toLowerCase())||a);assert.equal(findAirport(airportLabel(a)),a);}
 const inv=findAirport('INV'),bcn=findAirport('BCN'),teb=findAirport('TEB');
 assert.equal(distance(inv,inv),0);
 assert.ok(distance(inv,bcn)>950&&distance(inv,bcn)<1150);
@@ -26,6 +27,8 @@ assert.equal(findAirport('EGPE'),inv,'ICAO lookup should find Inverness');
 assert.equal(findAirport('lebl'),bcn,'ICAO lookup should be case-insensitive');
 assert.equal(findAirport('inv'),inv,'IATA lookup should be case-insensitive');
 assert.equal(findAirport(airportLabel(inv)),inv);
+assert.equal(findAirport('AIP')[2],'Adampur Airport');
+assert.equal(findAirport('MTF')[2],'Mizan Teferi Airport');
 
 console.log('PASS: airport lookup, '+AIRPORTS.length+' unique airports, great-circle distances, traffic-light screening.');
 console.log('INV–BCN: '+Math.round(distance(inv,bcn))+' NM; INV–TEB: '+Math.round(distance(inv,teb))+' NM.');
