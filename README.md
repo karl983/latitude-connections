@@ -27,16 +27,14 @@ Actual cabin configurations, range, reserves and flight performance require oper
 - The dataset is a snapshot. Refresh from the upstream public-domain CSV periodically and repeat the data integrity and range tests.
 
 ## Cloudflare Pages
-Create a Pages application connected to this GitHub repository. Framework preset: None; build command: leave blank; output directory: `.`; production branch: `main`. Cloudflare Pages is connected to the project. Keep the site in preview/noindex mode until launch readiness.
-Regenerate static HTML pages with `python build_pages.py` if editing shared header/footer or page templates. CSS and JS are under assets.
+Create a Pages application connected to this GitHub repository. Framework preset: None; build command: leave blank; output directory: `.`; production branch: `main`. Cloudflare Pages is connected to the project. The public enquiry website is live, with search crawling enabled. The checked-in HTML pages and shared CSS/JS are the current production sources. **Do not regenerate them using `build_pages.py`: it is a legacy generator and does not contain the current legal notices, service detail pages, consent, SEO or styling changes.** Edit the current sources directly, or rebuild the generator from them before using it.
 
-## Before public launch
-- Supply company number and registered office following incorporation; review brokerage wording, regulatory and insurance position.
-- Enquiry delivery is implemented through Cloudflare Worker `latitude-enquiries`, exact same-origin route `/api/enquiry` on latitudeconnections.co.uk, the native Email Service binding `EMAIL`, five-per-minute `LIMITER`, and encrypted `TURNSTILE_SECRET`. Sender subdomain `notify.latitudeconnections.co.uk` is separate from the root-domain email forwarding. `enquiries@latitudeconnections.co.uk` forwards to the verified Latitude Gmail inbox through Cloudflare Email Routing; verify external delivery after DNS propagation. Branded outbound mail and automatic customer email acknowledgements require a separate outbound setup; the free Cloudflare sending plan only delivers to verified destinations. Verified destination is the Latitude Gmail inbox. Turnstile verifies request hostname and `charter_enquiry` action. Pages.dev/local previews have a link to the live form rather than an active submit button. Test only until a reviewed privacy notice and company details are in place. Do not store secrets in this repository.
-- Add reviewed privacy notice and customer contact information before collecting personal data.
-- Replace or expand airport catalogue with approved datasets; the present map is for indicative screening only.
-- Confirm real operator inventory source before advertising live availability.
-- Confirm brand/logo artwork and hero styling; only an original interim typography mark is used.
+## Production and booking readiness
+- Incorporated entity: Latitude Connections Ltd, registered in Scotland SC912324; registered office 27 Dunbeath Drive, Inverness IV2 6FY. Public website is enquiry-only; no confirmed bookings or payments through the site.
+- Enquiry delivery uses Cloudflare Worker `latitude-enquiries`, same-origin `/api/enquiry`, Email Service binding `EMAIL`, `LIMITER` and encrypted `TURNSTILE_SECRET`. The sender subdomain `notify.latitudeconnections.co.uk` is separate from root-domain email forwarding. Enquiries forward to the designated inbox. Verify end-to-end delivery periodically; do not store secrets in the repository. Branded outbound/automatic acknowledgements require separate verification.
+- Preserve privacy notice, nonessential analytics opt-in/withdrawal, contact details, favicon, canonical and social metadata, and open robots/sitemap configuration on all public pages. Never send enquiry data to analytics. Treat GA4 enhanced measurement and retention as settings requiring periodic verification.
+- Method One: customer pays Latitude as the named operator's appointed collection agent; cleared receipt discharges the corresponding debt, agreed earned commission is deducted, remaining funds remitted. No booking or collection without approved transaction terms, banking/payment-law position, insurance and operator appointment. Commercial seat programmes require separate review. See the private contract pack in company Drive; do not commit sensitive contracts or bank details here.
+- Range estimates are illustrative and do not represent a fleet or live availability. Refresh airport data periodically.
 
 ## Tests
 Run node tests/range.test.cjs from the repository root to check airport catalogue uniqueness, code lookup, great-circle distances and traffic-light screening.
