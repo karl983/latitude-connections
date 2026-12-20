@@ -1,0 +1,18 @@
+(()=>{'use strict';
+const ID='G-M7GP9M81RE', KEY='latitude.analytics.v1', DAYS=180;
+let enabled=false,loaded=false,banner=null;
+window['ga-disable-'+ID]=true;
+function read(){try{const v=JSON.parse(localStorage.getItem(KEY));return v&&Date.now()<v.until&&['allow','decline'].includes(v.choice)?v.choice:null;}catch{return null;}}
+function save(choice){try{localStorage.setItem(KEY,JSON.stringify({choice,until:Date.now()+DAYS*86400000}));}catch{}}
+function cleanRef(){try{const r=new URL(document.referrer);return ['http:','https:'].includes(r.protocol)?r.origin+'/':'';}catch{return '';}}
+function enable(){if(enabled)return;enabled=true;window['ga-disable-'+ID]=false;window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};
+window.gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+if(!loaded){loaded=true;window.gtag('js',new Date());window.gtag('config',ID,{allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+location.pathname,page_referrer:cleanRef(),cookie_expires:15552000});
+const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(tag);}else{window.gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});}}
+function disable(){enabled=false;window['ga-disable-'+ID]=true;if(window.gtag&&loaded)window.gtag('consent','update',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});for(const cookie of document.cookie.split(';')){const name=cookie.split('=')[0].trim();if(/^_ga(?:_|$)/.test(name)){for(const domain of ['',location.hostname,'.'+location.hostname])document.cookie=name+'=; Max-Age=0; path=/'+(domain?'; domain='+domain:'');}}}
+function choose(choice){save(choice);if(choice==='allow')enable();else disable();if(banner){banner.remove();banner=null;}}
+function show(){if(banner)return;banner=document.createElement('section');banner.className='latitude-consent';banner.setAttribute('aria-label','Analytics cookie preferences');banner.innerHTML='<div><strong>Cookie preferences</strong><p>Allow optional analytics cookies to help us improve the website. You can decline and still use every feature. <a href="/legal">Privacy information</a>.</p></div><div class="latitude-consent-actions"><button type="button" data-choice="decline">Decline</button><button type="button" data-choice="allow">Accept analytics</button></div>';for(const b of banner.querySelectorAll('button'))b.addEventListener('click',()=>choose(b.dataset.choice));document.body.appendChild(banner);}
+window.latitudeAnalyticsEvent=function(event){if(enabled&&window.gtag&&['generate_lead','contact_phone','contact_email','contact_whatsapp'].includes(event))window.gtag('event',event,{send_to:ID});};
+document.addEventListener('click',e=>{const el=e.target.closest?.('[data-cookie-settings],a[href]');if(!el)return;if(el.hasAttribute('data-cookie-settings')){show();return;}const href=el.getAttribute('href')||'';if(href.startsWith('tel:'))window.latitudeAnalyticsEvent('contact_phone');else if(href.startsWith('mailto:'))window.latitudeAnalyticsEvent('contact_email');else if(href.startsWith('https://wa.me/'))window.latitudeAnalyticsEvent('contact_whatsapp');});
+const choice=read();if(choice==='allow')enable();else if(choice==='decline')disable();else show();
+})();

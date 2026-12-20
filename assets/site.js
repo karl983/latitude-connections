@@ -62,7 +62,7 @@ if(enquiry){
      const response=await fetch('/api/enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),credentials:'same-origin',cache:'no-store'});
      const reply=await response.json();
      if(!response.ok||reply.ok!==true||!/^LC-[A-F0-9]{8}$/.test(reply.reference||''))throw new Error(reply.error||'We could not confirm delivery. Please check and try again.');
-     sent=true;showStatus('Thank you. Your enquiry has been sent to Latitude. Reference: '+reply.reference+'. This is not a confirmed booking.',true);
+     sent=true;window.latitudeAnalyticsEvent?.('generate_lead');showStatus('Thank you. Your enquiry has been sent to Latitude. Reference: '+reply.reference+'. This is not a confirmed booking.',true);
    }catch(error){showStatus(error instanceof SyntaxError?'We could not confirm delivery. Please try again.':(error.message||'Could not send your enquiry. Please try again.'),true);}
    finally{sending=false;token='';if(widget!==null&&window.turnstile)window.turnstile.reset(widget);syncButton();}
  });
