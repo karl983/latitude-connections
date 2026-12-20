@@ -1,0 +1,25 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {readFileSync} from 'node:fs';
+import {onRequest,validate,customerView} from '../functions/portal-api/[[path]].js';
+const future=()=>new Date(Date.now()+86400000).toISOString();
+const quote=()=>({client:'Test Person',email:'example@example.test',from:'INV',to:'GVA',depart:'2027-01-15',returnDate:'',pax:4,expires:future(),notes:'Public note',options:[{aircraft:'Sample aircraft',category:'Light jet',seats:6,flightTime:'2h',luggage:'4 bags',notes:'',included:'Aircraft and handling',excluded:'Deicing',photo:'private',operator:'Test operator',cost:500000,price:600000,source:'OP-123',operatorExpiry:future()}]});
+test('validates prices, seats and operator validity',()=>{let q=quote();q.options[0].operatorExpiry=new Date(Date.now()+172800000).toISOString();assert.equal(validate(q).options[0].price,600000);q.options[0].cost=700000;assert.throws(()=>validate(q));q.options[0].cost=500000;q.options[0].seats=3;assert.throws(()=>validate(q));q.options[0].seats=6;q.options[0].operatorExpiry=new Date(Date.now()+1000).toISOString();assert.throws(()=>validate(q));});
+test('public projection does not reveal private fields',()=>{const q=quote();q.options[0].operatorExpiry=new Date(Date.now()+172800000).toISOString();const p=customerView({id:'LC-TEST',data:JSON.stringify(validate(q))});assert.equal(p.options[0].price,600000);for(const k of ['cost','source','operatorExpiry'])assert.equal(p.options[0][k],undefined);assert.equal(p.email,undefined);assert.equal(p.client,undefined);});
+test('full lifecycle and access controls',async()=>{const sql=new DatabaseSync(':memory:');sql.exec(readFileSync(new URL('../portal-setup/schema.sql',import.meta.url),'utf8'));const db={prepare(s){return {all:async()=>({results:sql.prepare(s).all()}),bind(...args){return {first:async()=>sql.prepare(s).get(...args)||null,all:async()=>({results:sql.prepare(s).all(...args)}),run:async()=>({meta:{changes:sql.prepare(s).run(...args).changes}})}}}}};const env={PORTAL_DB:db,PORTAL_ADMIN_PASSWORD:'test-password-not-production-12345',PORTAL_SESSION_SECRET:'test-session-key-not-production-123456789'};let cookie='';async function req(path,input,auth=true,override=env){const request=new Request('https://example.test/portal-api/'+path,{method:input===undefined?'GET':'POST',headers:{Origin:'https://example.test','Content-Type':'application/json',...(auth&&cookie?{Cookie:cookie}:{} )},...(input===undefined?{}:{body:JSON.stringify(input)})});const res=await onRequest({request,env:override,params:{path:path.split('/')}});const c=res.headers.get('set-cookie');if(c)cookie=c.split(';')[0];return {status:res.status,body:await res.json()};}
+assert.equal((await req('quotes',undefined,false,{})).status,503);
+assert.equal((await req('quotes',undefined,false)).status,401);
+assert.equal((await req('login',{password:'wrong'})).status,401);
+assert.equal((await req('login',{password:env.PORTAL_ADMIN_PASSWORD})).status,200);
+const q=quote();q.options[0].operatorExpiry=new Date(Date.now()+172800000).toISOString();
+const saved=await req('save',{data:q});assert.equal(saved.status,200);const id=saved.body.id;
+const issue=await req('issue',{id});assert.equal(issue.status,200);const token=issue.body.token;
+assert.equal((await req('save',{id,data:q})).status,409);
+assert.equal((await req('proposal',{token:'0'.repeat(64)},false)).status,404);
+const view=await req('proposal',{token},false);assert.equal(view.status,200);assert.equal(view.body.options[0].cost,undefined);assert.equal(view.body.email,undefined);
+assert.equal((await req('select',{token,option:'2'},false)).status,400);assert.equal((await req('select',{token,option:'1'},false)).status,200);assert.equal((await req('select',{token,option:'1'},false)).status,409);
+assert.equal((await req('quotes')).body.quotes[0].selection,'1');
+sql.prepare('UPDATE portal_quotes SET expires_at=? WHERE id=?').run(Date.now()-1,id);assert.equal((await req('proposal',{token},false)).status,404);
+assert.equal((await req('revoke',{id})).status,200);assert.equal((await req('proposal',{token},false)).status,404);assert.equal((await req('delete',{id})).body.ok,true);
+sql.close();});
